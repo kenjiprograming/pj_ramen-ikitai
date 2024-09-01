@@ -148,10 +148,10 @@ const searchNow = () => {
 
                 <!-- ラーメンコラム -->
                 <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
-                <div class="flex pb-20">
-                    <div v-for="article in articles" :key="article.id" class="mx-4">
+                <div class="pb-20 grid grid-cols-3 gap-4">
+                    <div v-for="article in articles" :key="article.id">
                         <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
-                        <div class="mt-4">
+                        <div class="mt-4 px-4">
                             <p class="font-semibold text-lg">{{ article.title }}</p>
                             <p class="text-sm">{{ article.updated_at }}</p>
                             <p>{{ article.content }}</p>
@@ -162,11 +162,6 @@ const searchNow = () => {
         </div>
     </div>
     <!-- フッター -->
-    <!-- <footer class="bg-opacity-[60] bg-[3E2502]">
-        <div class="text-2xl text-white font-black w-36 mx-auto text-center">ラーメンイキタイ</div>
-        <p>in浜松</p>
-        <small>©2024 ramen-ikitai</small>
-    </footer> -->
     <footer class="bg-amber-900	">
         <div class="text-2xl text-white font-black text-center pt-10 drop-shadow">ラーメンイキタイ</div>
         <p class="pb-16 text-center text-white">in浜松</p>
