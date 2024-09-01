@@ -44,7 +44,9 @@ class ArticleController extends Controller
      */
     public function show(Article $article)
     {
-        //
+        return Inertia::render('Admin/Articles/Show', [
+            'article' => $article,
+        ]);
     }
 
     /**
