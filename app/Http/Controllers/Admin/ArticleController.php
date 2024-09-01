@@ -62,7 +62,10 @@ class ArticleController extends Controller
      */
     public function update(UpdateArticleRequest $request, Article $article)
     {
-        //
+        $article->update($request->validated());
+
+        return to_route('admin.article.index')
+            ->with('message', 'Article updated successfully.');
     }
 
     /**
