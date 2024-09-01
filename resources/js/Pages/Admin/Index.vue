@@ -26,7 +26,7 @@ const deleteRamen = (ramen) => {
         rounded-xl
         text-center content-center
         text-black text-xl font-bold
-        ">一覧画面</h1>
+        ">ラーメン一覧画面</h1>
     </div>
 
     <div v-if="page.props.flash.message"
@@ -53,6 +53,14 @@ const deleteRamen = (ramen) => {
                 font-medium text-blue-500
                 hover:bg-blue-500 hover:text-white transition-all
                 ">トップページを見る</a>
+            <Link :href="route('admin.article.index')" class="
+                curosor-pointer
+                px-4 py-2 ms-4
+                border-2 border-purple-400
+                font-medium text-purple-500
+                rounded-md
+                hover:bg-purple-500 hover:text-white transition-all
+                ">コラム一覧</Link>
             <Link :href="route('admin.ramen.generate')" class="
                 curosor-pointer
                 px-4 py-2 ms-4

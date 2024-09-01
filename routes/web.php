@@ -1,11 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\ApiTestController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\RamenController;
 use App\Http\Controllers\RamenController as FrontRamenController;
-use App\Http\Controllers\TopController;
-use App\Http\Controllers\DetailController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -57,6 +56,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/ramen/{ramen}', [RamenController::class, 'destroy'])
             ->name('ramen.destroy');
+
+
+        Route::get('/article', [ArticleController::class, 'index'])
+            ->name('article.index');
+
+        Route::get('/article/create', [ArticleController::class, 'create'])
+            ->name('article.create');
+
+        Route::post('/article/create', [ArticleController::class, 'store'])
+            ->name('article.store');
+
+        Route::get('/article/{article}', [ArticleController::class, 'show'])
+            ->name('article.show');
+
+        Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])
+            ->name('article.edit');
+
+        Route::put('/article/{article}/edit', [ArticleController::class, 'update'])
+            ->name('article.update');
+
+        Route::delete('/article/{article}', [ArticleController::class, 'destroy'])
+            ->name('article.destroy');
     });
 });
 

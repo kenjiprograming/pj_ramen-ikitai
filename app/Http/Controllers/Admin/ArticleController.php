@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Requests\StoreArticleRequest;
 use App\Http\Requests\UpdateArticleRequest;
 use App\Models\Admin\Article;
+use Inertia\Inertia;
+use App\Http\Controllers\Controller;
 
 class ArticleController extends Controller
 {
@@ -13,7 +15,9 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        //
+        return Inertia::render('Admin/Articles/Index', [
+            'articles' => Article::all(),
+        ]);
     }
 
     /**
@@ -21,7 +25,7 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Admin/Articles/Create');
     }
 
     /**
@@ -45,7 +49,9 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        //
+        return Inertia::render('Admin/Articles/Edit', [
+            'article' => $article,
+        ]);
     }
 
     /**
