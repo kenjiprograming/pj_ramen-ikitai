@@ -67,6 +67,9 @@ class ArticleController extends Controller
      */
     public function destroy(Article $article)
     {
-        //
+        $article->delete();
+
+        return to_route('admin.article.index')
+            ->with('message', 'Article deleted successfully.');
     }
 }
