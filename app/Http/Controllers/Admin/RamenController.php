@@ -9,6 +9,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Article;
 use App\Models\Ramen;
 
 class RamenController extends Controller
@@ -112,7 +113,11 @@ class RamenController extends Controller
     public function generate(Request $request)
     {
         $ramens = Ramen::all();
+        $articles = Article::orderBy('updated_at', 'desc')->take(3)->get();
+
         Storage::put('ramen.txt', json_encode($ramens));
+        Storage::put('article.txt', json_encode($articles));
+
         return to_route('admin.ramen.index')
             ->with('message', 'Ramen Generate Successfully');
     }

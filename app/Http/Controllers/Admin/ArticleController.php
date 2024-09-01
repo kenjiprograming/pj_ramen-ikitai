@@ -16,7 +16,7 @@ class ArticleController extends Controller
     public function index()
     {
         return Inertia::render('Admin/Articles/Index', [
-            'articles' => Article::all(),
+            'articles' => Article::orderBy('id', 'desc')->get(),
         ]);
     }
 
