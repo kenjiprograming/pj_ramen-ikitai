@@ -33,7 +33,10 @@ class ArticleController extends Controller
      */
     public function store(StoreArticleRequest $request)
     {
-        //
+        Article::create($request->validated());
+
+        return to_route('admin.article.index')
+            ->with('message', 'Article created successfully.');
     }
 
     /**
