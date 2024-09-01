@@ -2,64 +2,19 @@
 import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
-const types = [
-    '濃厚細麺（博多・熊本等）', 'あっさり細麺（旭川・函館等）', '濃厚太麺（横浜家系・札幌等）', 'あっさり太麺（喜多方・牛骨等）',
-]
-
-const tastes = [
-    '醤油', '塩', '味噌', '豚骨', '牛骨','煮干し', '白湯', '魚介'
-]
-
-const times = [
-    "6:00", "6:30", "7:00", "7:30", "8:00", "8:30",
-    "9:00", "9:30", "10:00", "10:30", "11:00", "11:30",
-    "12:00", "12:30", "13:00", "13:30", "14:00", "14:30",
-    "15:00", "15:30", "16:00", "16:30", "17:00", "17:30",
-    "18:00", "18:30", "19:00", "19:30", "20:00", "20:30",
-    "21:00", "21:30", "22:00", "22:30", "23:00", "23:30",
-    "0:00", "0:30", "1:00", "1:30", "2:00", "2:30",
-    "3:00", "3:30", "4:00", "4:30", "5:00", "5:30",
-]
-
-const day_closes = [
-    '日', '月', '火', '水', '木', '金', '土',
-]
-
 const form = useForm({
-    name: null,
-    address: null,
-    type: null,
-    taste: null,
-    url: null,
-    image: null,
-    time_open: null,
-    time_close: null,
-    time_open_2: null,
-    time_close_2: null,
-    date_open: null,
-    day_close: [],
+    title: null,
+    content: null,
 })
 
-const imagePreview = ref('');
-const handleFileChange = (event) => {
-    const file = event.target.files[0];
-    form.image = file;
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            imagePreview.value = e.target.result;
-        }
-        reader.readAsDataURL(file);
-    }
-}
-
 const submit = () => {
-    form.post(route('admin.ramen.store'));
+    form.post(route('admin.article.store'));
 }
 
 </script>
 
 <template>
+
     <Head title="作成画面" />
 
     <div class="
@@ -93,7 +48,7 @@ const submit = () => {
                 font-semibold
                 rounded-t-xl
                 ">
-                <Link :href="route('admin.ramen.index')" class="
+                <Link :href="route('admin.article.index')" class="
                     border-b border-black
                     ">一覧画面へ
                 </Link>
@@ -118,14 +73,13 @@ const submit = () => {
                             <div class="
                                 mb-2
                                 font-medium
-                                ">店名
-                                <span class="text-sm text-gray-500">※空白や（）は使わずに詰めて入力してください。重複は許可してません。例：麺屋 龍壽 （メンヤ リュウジュ）→麺屋龍壽</span>
+                                ">タイトル
                             </div>
                             <div v-if="form.errors.name" class="
                                 text-red-500
-                                ">{{ form.errors.name }}
+                                ">{{ form.errors.title }}
                             </div>
-                            <input type="text" v-model="form.name" placeholder="太麺三太" class="
+                            <input type="text" v-model="form.title" placeholder="つけ麺の素晴らしさとは？" class="
                                 py-2 px-3
                                 w-full
                                 border-gray-300
@@ -139,229 +93,19 @@ const submit = () => {
                             <div class="
                                 mb-2
                                 font-medium
-                                ">住所
+                                ">内容
                             </div>
-                            <div v-if="form.errors.address" class="
+                            <div v-if="form.errors.content" class="
                                 text-red-500
-                                ">{{ form.errors.address }}
+                                ">{{ form.errors.content }}
                             </div>
-                            <input type="text" v-model="form.address" placeholder="静岡県浜松市中央区" class="
+                            <textarea v-model="form.content" placeholder="つけ麺は伸びないからいつまで経っても美味しく食べれます。" rows="15" class="
                                 py-2 px-3
                                 w-full
                                 border-gray-300
                                 rounded-lg
                                 ">
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">URL
-                            </div>
-                            <div v-if="form.errors.url" class="
-                                text-red-500
-                                ">{{ form.errors.url }}
-                            </div>
-                            <input type="text" v-model="form.url" placeholder="https://" class="
-                                py-2 px-3
-                                w-full
-                                border-gray-300
-                                rounded-lg
-                                ">
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">系統
-                            </div>
-                            <select v-model="form.type" class="
-                                py-2 px-3
-                                w-full
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="type in types" :value="type">{{ type }}</option>
-                            </select>
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">味
-                            </div>
-                            <select v-model="form.taste" class="
-                                py-2 px-3
-                                w-full
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="taste in tastes" :value="taste">{{ taste }}</option>
-                            </select>
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">営業時間①
-                            </div>
-                            <div v-if="form.errors.time_open" class="
-                                text-red-500
-                                ">{{ form.errors.time_open }}
-                            </div>
-                            <div v-if="form.errors.time_close" class="
-                                text-red-500
-                                ">{{ form.errors.time_close }}
-                            </div>
-                            <select v-model="form.time_open" class="
-                                py-2 px-3
-                                w-5/12
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="time in times" :value="time">{{ time }}</option>
-                            </select>
-                            <span class="
-                                font-medium
-                                "> ~ </span>
-                            <select v-model="form.time_close" class="
-                                py-2 px-3
-                                w-5/12
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="time in times" :value="time">{{ time }}</option>
-                            </select>
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">営業時間②
-                            </div>
-                            <div v-if="form.errors.time_open_2" class="
-                                text-red-500
-                                ">{{ form.errors.time_open_2 }}
-                            </div>
-                            <div v-if="form.errors.time_close_2" class="
-                                text-red-500
-                                ">{{ form.errors.time_close_2 }}
-                            </div>
-                            <select v-model="form.time_open_2" class="
-                                py-2 px-3
-                                w-5/12
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="time in times" :value="time">{{ time }}</option>
-                            </select>
-                            <span class="
-                                font-medium
-                                "> ~ </span>
-                            <select v-model="form.time_close_2" class="
-                                py-2 px-3
-                                w-5/12
-                                border-gray-300
-                                rounded-lg
-                                ">
-                                <option v-for="time in times" :value="time">{{ time }}</option>
-                            </select>
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">定休日
-                            </div>
-                            <div v-if="form.errors.day_close" class="
-                                text-red-500
-                                ">{{ form.errors.day_close }}
-                            </div>
-                            <div>
-                                <div v-for="day_close in day_closes" class="
-                                    inline-block
-                                    me-6
-                                    ">
-                                    <input type="checkbox" id="{{ day_close }}" :value="day_close" v-model="form.day_close" class="
-                                        rounded-md
-                                        border-gray-300
-                                        ">
-                                    <label for="{{ day_close }}" class="
-                                        ps-1
-                                        ">{{ day_close }}
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">ラーメン画像
-                            </div>
-                            <input type="file" name="image" @input="handleFileChange" class="
-                                mb-2 py-2
-                                cursor-pointer
-                                border-gray-300
-                                rounded-lg
-                                ">
-                            <div>
-                                <img v-if="imagePreview" :src="imagePreview" alt="">
-                                <img v-else src="/image/default.jpg" alt="">
-                            </div>
-                        </div>
-
-                        <div class="
-                            mb-6
-                            ">
-                            <div class="
-                                mb-2
-                                font-medium
-                                ">創業日
-                            </div>
-                            <div v-if="form.errors.date_open" class="
-                                text-red-500
-                                ">{{ form.errors.date_open }}
-                            </div>
-                            <input type="text" v-model="form.date_open" class="
-                                mb-2 py-2 px-3
-                                w-full
-                                border-gray-300
-                                rounded-lg
-                                ">
-                            <VueDatePicker
-                                v-model="form.date_open"
-                                format="yyyy-MM-dd"
-                                model-type="yyyy-MM-dd"
-                                locale="ja"
-                                week-start="0"
-                                :enable-time-picker="false"
-                                no-today
-                                inline
-                                auto-apply
-                            />
+                                </textarea>
                         </div>
 
                         <div>
