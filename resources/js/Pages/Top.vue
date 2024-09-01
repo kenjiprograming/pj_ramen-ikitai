@@ -144,27 +144,33 @@ const searchNow = () => {
                 </div>
 
                 <!-- ラーメンコラム -->
-                <!-- <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
+                <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
                 <div class="flex pb-20">
-                    <div class="mr-4">
-                        <img src="/image/noimg.png" alt="画像なし">
-                        <p>2024年00月00日</p>
-                        <p>家系ラーメンって何？</p>
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                    <div class="mx-4">
+                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
+                        <div class="mt-4">
+                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
+                            <p class="text-sm">2024年00月00日</p>
+                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                        </div>
                     </div>
-                    <div class="mr-4">
-                        <img src="/image/noimg.png" alt="画像なし">
-                        <p>2024年00月00日</p>
-                        <p>家系ラーメンって何？</p>
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                    <div class="mx-4">
+                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
+                        <div class="mt-4">
+                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
+                            <p class="text-sm">2024年00月00日</p>
+                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                        </div>
                     </div>
-                    <div class="mr-4">
-                        <img src="/image/noimg.png" alt="画像なし">
-                        <p>2024年00月00日</p>
-                        <p>家系ラーメンって何？</p>
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                    <div class="mx-4">
+                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
+                        <div class="mt-4">
+                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
+                            <p class="text-sm">2024年00月00日</p>
+                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                        </div>
                     </div>
-                </div> -->
+                </div>
             </div>
         </div>
     </div>
