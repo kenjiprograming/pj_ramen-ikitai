@@ -75,7 +75,7 @@ const submit = () => {
                                 font-medium
                                 ">タイトル
                             </div>
-                            <div v-if="form.errors.name" class="
+                            <div v-if="form.errors.title" class="
                                 text-red-500
                                 ">{{ form.errors.title }}
                             </div>
