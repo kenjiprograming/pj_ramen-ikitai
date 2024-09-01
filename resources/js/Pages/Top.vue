@@ -28,6 +28,14 @@ const searchNow = () => {
     router.get(route('ramen.search'), { time: time.value });
     time.value = '';
 }
+
+const formattedDate = (inputDate) => {
+    const date = new Date(inputDate);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
 </script>
 
 <template>
@@ -153,7 +161,7 @@ const searchNow = () => {
                         <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
                         <div class="mt-4 px-4">
                             <p class="font-semibold text-lg">{{ article.title }}</p>
-                            <p class="text-sm">{{ article.updated_at }}</p>
+                            <p class="text-sm">{{ formattedDate(article.updated_at) }}</p>
                             <p>{{ article.content }}</p>
                         </div>
                     </div>

@@ -7,7 +7,6 @@ defineProps({
 
 const page = usePage()
 
-
 const formattedDate = (inputDate) => {
     const date = new Date(inputDate);
     const year = date.getFullYear();
@@ -15,7 +14,6 @@ const formattedDate = (inputDate) => {
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
-
 
 const form = useForm({});
 const deletearticle = (article) => {
