@@ -4,7 +4,7 @@ import { ref } from 'vue';
 
 defineProps({
     recents: Object,
-    coloumns: Object,
+    articles: Object,
  })
 const general = ref('');
 
@@ -149,28 +149,12 @@ const searchNow = () => {
                 <!-- ラーメンコラム -->
                 <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
                 <div class="flex pb-20">
-                    <div class="mx-4">
+                    <div v-for="article in articles" :key="article.id" class="mx-4">
                         <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
                         <div class="mt-4">
-                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
-                            <p class="text-sm">2024年00月00日</p>
-                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
-                        </div>
-                    </div>
-                    <div class="mx-4">
-                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
-                        <div class="mt-4">
-                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
-                            <p class="text-sm">2024年00月00日</p>
-                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
-                        </div>
-                    </div>
-                    <div class="mx-4">
-                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
-                        <div class="mt-4">
-                            <p class="font-semibold text-lg">家系ラーメンって何？</p>
-                            <p class="text-sm">2024年00月00日</p>
-                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt quo vero adipisci ratione quae! Magni blanditiis molestias enim, laudantium quos aspernatur distinctio, maiores, obcaecati adipisci et debitis odio quibusdam. Vero.</p>
+                            <p class="font-semibold text-lg">{{ article.title }}</p>
+                            <p class="text-sm">{{ article.updated_at }}</p>
+                            <p>{{ article.content }}</p>
                         </div>
                     </div>
                 </div>

@@ -17,7 +17,14 @@ class RamenController extends Controller
 
         $recents = $this->getRecents($data);
 
-        return Inertia::render('Top', ['data' => $data, 'recents' => $recents]);
+        $articleJson = Storage::get('article.txt');
+        $articles = json_decode($articleJson);
+
+        return Inertia::render('Top', [
+            'data' => $data,
+            'recents' => $recents,
+            'articles' => $articles,
+        ]);
     }
 
     public function search(Request $request)
