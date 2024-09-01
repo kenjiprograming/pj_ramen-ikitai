@@ -2,7 +2,10 @@
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
-defineProps({ recents: Object })
+defineProps({
+    recents: Object,
+    coloumns: Object,
+ })
 const general = ref('');
 
 const times = [
