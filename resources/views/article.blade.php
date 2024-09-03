@@ -10,8 +10,8 @@
 
     <header class="bg-orange-500/80">
         <div class="m-auto w-11/12 py-4 flex items-center">
-            <a href="{{ $baseUrl }}/ramen" class="text-white"><img src="/image/icon_home.png" alt="ホームアイコン" class="h-4 mr-2"></a>
-            <a href="{{ $baseUrl }}/ramen" class="text-white font-semibold">ホームへ戻る</a>
+            <a href="{{ $baseUrl }}ramen" class="text-white"><img src="/image/icon_home.png" alt="ホームアイコン" class="h-4 mr-2"></a>
+            <a href="{{ $baseUrl }}ramen" class="text-white font-semibold">ホームへ戻る</a>
         </div>
     </header>
 
