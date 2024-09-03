@@ -161,7 +161,7 @@ const truncate = (text, length = 50) => {
                 <!-- ラーメンコラム -->
                 <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
                 <div class="pb-20 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4">
-                    <div v-for="article in articles" :key="article.id">
+                    <div v-for="article in articles" :key="article.id" class="mb-8">
                         <a :href="`/article/ramen-${ article.id }.html`">
                             <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
                             <div class="mt-4 px-4">

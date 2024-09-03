@@ -114,7 +114,7 @@ class RamenController extends Controller
     public function generate(Request $request)
     {
         $ramens = Ramen::all();
-        $articles = Article::orderBy('updated_at', 'desc')->take(3)->get();
+        $articles = Article::orderBy('updated_at', 'desc')->take(6)->get();
 
         Storage::put('ramen.txt', json_encode($ramens));
         Storage::put('article.txt', json_encode($articles));
