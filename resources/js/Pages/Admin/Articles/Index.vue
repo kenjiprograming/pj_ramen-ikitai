@@ -21,6 +21,10 @@ const deletearticle = (article) => {
         preserveScroll: true,
     })
 }
+
+const truncate = (text, length = 100) => {
+    return text.length > length ? text.substring(0, length) + '...' : text;
+}
 </script>
 
 <template>
@@ -141,7 +145,7 @@ const deletearticle = (article) => {
                         ">
                             <td class="table-cell w-1/12 text-center">{{ formattedDate(article.updated_at) }}</td>
                             <td class="table-cell w-3/12 text-left">{{ article.title }}</td>
-                            <td class="table-cell w-6/12 text-left">{{ article.content }}</td>
+                            <td class="table-cell w-6/12 text-left">{{ truncate(article.content) }}</td>
                             <td class="table-cell w-2/12 text-center">
                                 <div class="
                                 flex justify-evenly

@@ -36,6 +36,10 @@ const formattedDate = (inputDate) => {
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
+
+const truncate = (text, length = 50) => {
+    return text.length > length ? text.substring(0, length) + '...' : text;
+}
 </script>
 
 <template>
@@ -158,12 +162,14 @@ const formattedDate = (inputDate) => {
                 <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">ラーメンコラム</h2>
                 <div class="pb-20 grid grid-cols-3 gap-4">
                     <div v-for="article in articles" :key="article.id">
-                        <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
-                        <div class="mt-4 px-4">
-                            <p class="font-semibold text-lg">{{ article.title }}</p>
-                            <p class="text-sm">{{ formattedDate(article.updated_at) }}</p>
-                            <p>{{ article.content }}</p>
-                        </div>
+                        <a :href="`/article/ramen-${ article.id }.html`">
+                            <img src="/image/noimg.png" alt="画像なし" class="mx-auto">
+                            <div class="mt-4 px-4">
+                                <p class="font-semibold text-lg mb-2">{{ article.title }}</p>
+                                <p class="text-sm mb-2">{{ formattedDate(article.updated_at) }}</p>
+                                <p v-html="truncate(article.content)"></p>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>

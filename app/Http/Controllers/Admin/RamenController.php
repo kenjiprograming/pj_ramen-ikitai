@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\View;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -118,7 +119,23 @@ class RamenController extends Controller
         Storage::put('ramen.txt', json_encode($ramens));
         Storage::put('article.txt', json_encode($articles));
 
+        $this->export();
+
         return to_route('admin.ramen.index')
             ->with('message', 'Ramen Generate Successfully');
+    }
+
+    public function export()
+    {
+        $articles = Article::all();
+
+        foreach ($articles as $article) {
+            $html = View::make('article', [
+                'baseUrl' => config('app.url'),
+                'article' => $article
+            ])->render();
+
+            Storage::disk('public')->put("article/ramen-{$article->id}.html", $html);
+        }
     }
 }
