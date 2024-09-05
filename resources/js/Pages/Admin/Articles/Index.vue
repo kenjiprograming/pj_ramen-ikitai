@@ -105,8 +105,13 @@ const truncate = (text, length = 100) => {
             font-semibold
             rounded-t-xl
             ">
+                <Link :href="route('admin.article.list')" class="
+                    border-b border-green-600 text-green-600
+                    ">リスト表示へ
+                </Link>
+
                 <Link :href="route('admin.article.create')" class="
-                    border-b border-black
+                    ml-4 border-b border-black
                     ">新規作成
                 </Link>
 

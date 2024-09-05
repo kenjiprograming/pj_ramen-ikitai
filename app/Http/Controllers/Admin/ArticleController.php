@@ -20,6 +20,13 @@ class ArticleController extends Controller
         ]);
     }
 
+    public function list()
+    {
+        return Inertia::render('Admin/Articles/List', [
+            'articles' => Article::orderBy('id', 'desc')->get(),
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

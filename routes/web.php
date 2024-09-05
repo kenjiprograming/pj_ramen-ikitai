@@ -61,6 +61,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/article', [ArticleController::class, 'index'])
             ->name('article.index');
 
+        Route::get('/article/list', [ArticleController::class, 'list'])
+            ->name('article.list');
+
         Route::get('/article/create', [ArticleController::class, 'create'])
             ->name('article.create');
 

@@ -114,7 +114,7 @@ class RamenController extends Controller
     public function generate(Request $request)
     {
         $ramens = Ramen::all();
-        $articles = Article::orderBy('updated_at', 'desc')->take(6)->get();
+        $articles = Article::orderBy('updated_at', 'desc')->take(3)->get();
 
         Storage::put('ramen.txt', json_encode($ramens));
         Storage::put('article.txt', json_encode($articles));
@@ -127,15 +127,23 @@ class RamenController extends Controller
 
     public function export()
     {
-        $articles = Article::all();
+        $articles = Article::orderBy('updated_at', 'desc')->get();
 
         foreach ($articles as $article) {
-            $html = View::make('article', [
+            $html = View::make('article/show', [
                 'baseUrl' => config('app.url'),
                 'article' => $article
             ])->render();
 
             Storage::disk('public')->put("article/ramen-{$article->id}.html", $html);
         }
+
+        $html = View::make('article/list', [
+            'baseUrl' => config('app.url'),
+            'articles' => $articles
+        ])->render();
+
+        Storage::disk('public')->put("article/ramen-list.html", $html);
+
     }
 }
