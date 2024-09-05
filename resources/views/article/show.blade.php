@@ -26,11 +26,18 @@
 
             <div class="mb-8 text-md">更新日：{{ $article->created_at->format('Y-m-d') }}</div>
 
-            <div class="mb-8 text-lg">
+            <div class="mb-20 text-lg">
                 <div class="mb-8">{!! $article->content !!}</div>
                 <p class="text-sm text-gray-600">※本記事で紹介するラーメンの歴史や特徴には、さまざまな説があり、これがすべての事実を網羅するものではない点にご留意ください。</p>
             </div>
         </div>
+
+        <div class="pb-8">
+            <a href="{{ $baseUrl }}article/ramen-list.html" class="border-yellow-500 mx-auto rounded-md border bg-white block w-40 hover:bg-orange-500">
+                <p class="text-gray-700 text-center my-5 font-semibold hover:text-white">一覧へ戻る</p>
+            </a>
+        </div>
+
 
     </main>
 
