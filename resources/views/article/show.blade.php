@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="keywords" content="ラーメンイキタイ,浜松ラーメン,ラーメン, 浜松駅 , 浜松,浜松市,"/>
+    <meta name="description" content="静岡県浜松市内のラーメン検索サイト「ラーメンイキタイ」は、浜松市内のラーメン店を掲載しています。エリアの絞り込みやラーメンの系統、営業時間、好きな味から、あなたにぴったりのラーメンが見つかります！皆さんからのラーメン情報も募集しています！"/>
+    <link rel="shortcut icon" href="/image/favicon.ico" type="image/vnd.microsoft.icon"/>
+    <link rel="icon" href="/image/favicon.ico" type="image/vnd.microsoft.icon"/>
+    <link rel="apple-touch-icon" href="/image/app-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{{ $article->title }} | ラーメンコラム | ラーメンイキタイ</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
