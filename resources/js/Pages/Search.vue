@@ -180,7 +180,7 @@ const toggle = (condition) => {
                     </div>
                     <div class="flex justify-center mb-2">
                         <div class="bg-orange-500 w-2/12 rounded hover:bg-white">
-                            <a :href="`/ramen-detail/ramen-${ ramen.id }.html`" class="block text-white text-center w-full py-2 hover:text-orange-500">詳細</a>
+                            <a :href="`/detail/ramen-${ ramen.id }.html`" class="block text-white text-center w-full py-2 hover:text-orange-500">詳細</a>
                         </div>
                     </div>
                 </div>

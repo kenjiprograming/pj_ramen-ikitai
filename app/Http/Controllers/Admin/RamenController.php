@@ -153,7 +153,7 @@ class RamenController extends Controller
                 'ramen' => $ramen,
             ])->render();
 
-            Storage::disk('public')->put("ramen-detail/ramen-{$ramen->id}.html", $html);
+            Storage::disk('public')->put("detail/ramen-{$ramen->id}.html", $html);
         }
 
     }
