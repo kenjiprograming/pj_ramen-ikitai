@@ -145,5 +145,16 @@ class RamenController extends Controller
 
         Storage::disk('public')->put("article/ramen-list.html", $html);
 
+
+        $ramens = Ramen::all();
+        foreach ($ramens as $ramen) {
+            $html = View::make('ramen/show', [
+                'baseUrl' => config('app.url'),
+                'ramen' => $ramen,
+            ])->render();
+
+            Storage::disk('public')->put("ramen/ramen-{$ramen->id}.html", $html);
+        }
+
     }
 }
