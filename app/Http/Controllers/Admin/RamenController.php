@@ -8,6 +8,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\View;
 use Inertia\Inertia;
 use Inertia\Response;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Article;
@@ -46,6 +48,13 @@ class RamenController extends Controller
         if ($image = $request->file('image')) {
             $imageName = $image->getFilename(). '.'. $image->getClientOriginalExtension();
             $image->storeAs('public/upload', $imageName);
+            $imagePath = storage_path('app/public/upload/' . $imageName);
+
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($imagePath);
+            $img->cover(465, 315);
+            $img->save($imagePath);
+
             $formData['image'] = $imageName;
         }
 
@@ -87,6 +96,13 @@ class RamenController extends Controller
         if ($image = $request->file('image')) {
             $imageName = $image->getFilename(). '.'. $image->getClientOriginalExtension();
             $image->storeAs('public/upload', $imageName);
+            $imagePath = storage_path('app/public/upload/' . $imageName);
+
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($imagePath);
+            $img->cover(465, 315);
+            $img->save($imagePath);
+
             $formData['image'] = $imageName;
 
             if (!empty($formData['old_image'])) {

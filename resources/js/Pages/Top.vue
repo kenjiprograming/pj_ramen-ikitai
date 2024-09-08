@@ -149,11 +149,13 @@ const truncate = (text, length = 50) => {
                 <!-- 最近オープンしたラーメン店 -->
                 <div v-if="Object.keys(recents).length > 0" class="bg-opacity-[60] bg-[3E2502]">
                     <h2 class="mt-10 mb-6 text-xl font-bold text-gray-700">最近オープンしたラーメン店</h2>
-                    <div class="flex">
-                        <div v-for="recent in recents" class="mr-4 h-64">
-                            <img class="w-5/12" v-if="recent.image" :src="'/upload/'+ recent.image" :alt="recent.image">
-                            <img class="w-5/12" v-else src="/image/noimg.png" alt="画像なし">
-                            <p>{{ recent.name }}</p>
+                    <div class="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 items-center gap-4">
+                        <div v-for="recent in recents" class="md:mx-2 mx-auto p-1 mb-8 hover:bg-orange-200 transition-all">
+                            <a :href="`/detail/ramen-${ recent.id }.html`">
+                                <img class="" v-if="recent.image" :src="'/upload/'+ recent.image" :alt="recent.image">
+                                <img class="" v-else src="/image/noimg.png" alt="画像なし">
+                                <p class="font-semibold text-lg mb-2">{{ recent.name }}</p>
+                            </a>
                         </div>
                     </div>
                 </div>
