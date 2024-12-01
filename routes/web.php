@@ -81,6 +81,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/article/{article}', [ArticleController::class, 'destroy'])
             ->name('article.destroy');
+
     });
 });
 
