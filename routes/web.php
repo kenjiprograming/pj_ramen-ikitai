@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\ApiTestController;
 use App\Http\Controllers\ProfileController;
@@ -81,6 +82,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/article/{article}', [ArticleController::class, 'destroy'])
             ->name('article.destroy');
+
+        Route::get('/shop', [ShopController::class, 'index'])
+            ->name('shop.index');
+
+        Route::get('/shop/create', [ShopController::class, 'create'])
+            ->name('shop.create');
+
+        Route::post('/shop/create', [ShopController::class, 'store'])
+            ->name('shop.store');
+
+        Route::get('/shop/{shop}/edit', [ShopController::class, 'edit'])
+            ->name('shop.edit');
+
+        Route::put('/shop/{shop}/edit', [ShopController::class, 'update'])
+            ->name('shop.update');
+
+        Route::delete('/shop/{shop}', [ShopController::class, 'destroy'])
+            ->name('shop.destroy');
 
     });
 });
