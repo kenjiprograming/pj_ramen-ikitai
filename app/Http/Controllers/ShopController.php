@@ -110,7 +110,11 @@ class ShopController extends Controller
      */
     public function destroy(Shop $shop)
     {
-        $shop->delete();
+        $canDeleted = $shop->delete();
+
+        if ($canDeleted && isset($shop['image'])) {
+            unlink(storage_path('app/public/upload/'). $shop['image']);
+        }
 
         return to_route('admin.shop.index')
             ->with('message', 'shop deleted successfully.');
