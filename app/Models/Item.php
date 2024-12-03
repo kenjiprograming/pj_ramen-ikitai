@@ -15,4 +15,9 @@ class Item extends Model
         'image',
         'shop_id',
     ];
+
+    public function shop()
+    {
+        return $this->belongsTo(Shop::class);
+    }
 }

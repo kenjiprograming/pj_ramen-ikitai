@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
 use App\Models\Item;
+use App\Models\Shop;
+use Inertia\Inertia;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class ItemController extends Controller
 {
@@ -13,7 +17,11 @@ class ItemController extends Controller
      */
     public function index()
     {
-        //
+        $items = Item::with('shop')->orderBy('id', 'desc')->get();
+
+        return Inertia::render('Admin/Items/Index', [
+            'items' => $items,
+        ]);
     }
 
     /**
@@ -21,7 +29,12 @@ class ItemController extends Controller
      */
     public function create()
     {
-        //
+        $shops = Shop::all();
+
+        return Inertia::render('Admin/Items/Create', [
+                'shops' => $shops,
+            ]
+        );
     }
 
     /**
@@ -29,7 +42,25 @@ class ItemController extends Controller
      */
     public function store(StoreItemRequest $request)
     {
-        //
+        $formData = $request->validated();
+
+        if ($image = $request->file('image')) {
+            $imageName = $image->getFilename().'.'. $image->getClientOriginalExtension();
+            $image->storeAs('public/upload', $imageName);
+            $imagePath = storage_path('app/public/upload/' . $imageName);
+
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($imagePath);
+            $img->cover(465, 315);
+            $img->save($imagePath);
+
+            $formData['image'] = $imageName;
+        }
+
+        Item::create($formData);
+
+        return to_route('admin.item.index')
+            ->with('message', 'Item created successfully.');
     }
 
     /**
@@ -45,7 +76,9 @@ class ItemController extends Controller
      */
     public function edit(Item $item)
     {
-        //
+        return Inertia::render('Admin/Items/Edit', [
+            'item' => $item,
+        ]);
     }
 
     /**
@@ -53,7 +86,31 @@ class ItemController extends Controller
      */
     public function update(UpdateItemRequest $request, Item $item)
     {
-        //
+        $formData = $request->validated();
+
+        if ($image = $request->file('image')) {
+            $imageName = $image->getFilename().'.'. $image->getClientOriginalExtension();
+            $image->storeAs('public/upload', $imageName);
+            $imagePath = storage_path('app/public/upload/' . $imageName);
+
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($imagePath);
+            $img->cover(465, 315);
+            $img->save($imagePath);
+
+            $formData['image'] = $imageName;
+
+            if (!empty($formData['old_image'])) {
+                unlink(storage_path('app/public/upload/'). $formData['old_image']);
+            }
+        }
+
+        unset($formData['old_image']);
+
+        $item->update($formData);
+
+        return to_route('admin.item.index')
+            ->with('message', 'Item updated successfully.');
     }
 
     /**
@@ -61,6 +118,13 @@ class ItemController extends Controller
      */
     public function destroy(Item $item)
     {
-        //
+        $canDeleted = $item->delete();
+
+        if ($canDeleted && isset($item['image'])) {
+            unlink(storage_path('app/public/upload/'). $item['image']);
+        }
+
+        return to_route('admin.item.index')
+            ->with('message', 'Item deleted successfully.');
     }
 }
