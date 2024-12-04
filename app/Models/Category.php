@@ -12,4 +12,9 @@ class Category extends Model
     protected $fillable = [
         'name',
     ];
+
+    public function keywords()
+    {
+        return $this->hasMany(Keyword::class);
+    }
 }

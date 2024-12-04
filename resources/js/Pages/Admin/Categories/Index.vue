@@ -1,10 +1,16 @@
 <script setup>
 import { Head, Link, usePage, useForm } from '@inertiajs/vue3'
+import {computed} from "vue";
 
-defineProps({ categories: Object })
+const props = defineProps({ categories: Object })
 const page = usePage()
 
 const form = useForm({});
+
+const getKeywordNames = (keywords) => {
+    return keywords.map(keyword => keyword.name).join(', ');
+};
+
 const deleteCategory = (category) => {
     form.delete(route('admin.category.destroy', category), {
         preserveScroll: true,
@@ -128,7 +134,7 @@ const deleteCategory = (category) => {
                         h-14
                         ">
                             <td class="table-cell w-2/12 text-center">{{ category.name }}</td>
-                            <td class="table-cell w-2/12 text-center">{{ category.keywords }}</td>
+                            <td class="table-cell w-2/12 text-center">{{ getKeywordNames(category.keywords) }}</td>
                             <td class="table-cell w-2/12 text-center">
                                 <div class="
                                 flex justify-evenly

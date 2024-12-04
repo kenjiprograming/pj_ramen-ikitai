@@ -14,7 +14,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::orderBy('id', 'desc')->get();
+        $categories = Category::with('keywords')->orderBy('id', 'desc')->get();
 
         return Inertia::render('Admin/Categories/Index', [
             'categories' => $categories,
@@ -55,6 +55,9 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
+        // categoryに紐づいているkeywordsを取得
+        $category->load('keywords');
+
         return Inertia::render('Admin/Categories/Edit', [
             'category' => $category,
         ]);

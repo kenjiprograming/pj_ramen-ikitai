@@ -10,6 +10,10 @@ const form = useForm({
     name: props.category.name,
 })
 
+const getKeywordNames = (keywords) => {
+    return keywords.map(keyword => keyword.name).join(', ');
+};
+
 const submit = () => {
     router.post(route('admin.category.update', props.category), {
         _method: 'put',
@@ -51,6 +55,11 @@ const submit = () => {
                                 {{ form.errors.name }}</div>
                             <input type="text" v-model="form.name" placeholder="味"
                                 class="py-2 px-3 w-full border-gray-300 rounded-lg">
+                        </div>
+
+                        <div class="mb-6">
+                            <div class="mb-2 font-medium">紐づけられているキーワード</div>
+                            <div>{{ getKeywordNames(category.keywords) }}</div>
                         </div>
 
                         <div>
