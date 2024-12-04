@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link, usePage, useForm } from '@inertiajs/vue3'
+import NavigationLinks from "@/Components/NavigationLinks.vue";
 
 defineProps({
     articles: Object
@@ -56,35 +57,7 @@ const truncate = (text, length = 100) => {
         bg-gray-200
         py-4
         ">
-        <div class="
-            mx-auto
-            w-11/12
-            text-right
-            ">
-            <a :href="route('ramen.index')" target="_blank" class="
-                curosor-pointer
-                px-3 py-1
-                border-b border-blue-400
-                font-medium text-blue-500
-                hover:bg-blue-500 hover:text-white transition-all
-                ">トップページを見る</a>
-            <Link :href="route('admin.ramen.index')" class="
-                curosor-pointer
-                px-4 py-2 ms-4
-                border-2 border-orange-400
-                font-medium text-orange-500
-                rounded-md
-                hover:bg-orange-500 hover:text-white transition-all
-                ">ラーメン一覧</Link>
-            <Link :href="route('admin.ramen.generate')" class="
-                curosor-pointer
-                px-4 py-2 ms-4
-                border-2 border-yellow-400
-                font-medium text-yellow-500
-                rounded-md
-                hover:bg-yellow-500 hover:text-white transition-all
-                ">生成</Link>
-        </div>
+        <NavigationLinks />
     </div>
 
 
