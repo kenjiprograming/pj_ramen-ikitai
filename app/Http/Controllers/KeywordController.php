@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreKeywordRequest;
 use App\Http\Requests\UpdateKeywordRequest;
+use App\Models\Category;
 use App\Models\Keyword;
+use Inertia\Inertia;
 
 class KeywordController extends Controller
 {
@@ -13,7 +15,11 @@ class KeywordController extends Controller
      */
     public function index()
     {
-        //
+        $keywords = Keyword::with('category')->orderBy('id', 'desc')->get();
+
+        return Inertia::render('Admin/Keywords/Index', [
+            'keywords' => $keywords,
+        ]);
     }
 
     /**
@@ -21,7 +27,11 @@ class KeywordController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return Inertia::render('Admin/Keywords/Create', [
+            'categories' => $categories,
+        ]);
     }
 
     /**
@@ -29,7 +39,12 @@ class KeywordController extends Controller
      */
     public function store(StoreKeywordRequest $request)
     {
-        //
+        $formData = $request->validated();
+
+        Keyword::create($formData);
+
+        return redirect()->route('admin.keyword.index')
+            ->with('message', 'Keyword created successfully.');
     }
 
     /**
@@ -45,7 +60,12 @@ class KeywordController extends Controller
      */
     public function edit(Keyword $keyword)
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return Inertia::render('Admin/Keywords/Edit', [
+            'keyword' => $keyword,
+            'categories' => $categories,
+        ]);
     }
 
     /**
@@ -53,7 +73,12 @@ class KeywordController extends Controller
      */
     public function update(UpdateKeywordRequest $request, Keyword $keyword)
     {
-        //
+        $formData = $request->validated();
+
+        $keyword->update($formData);
+
+        return redirect()->route('admin.keyword.index')
+            ->with('message', 'Keyword updated successfully.');
     }
 
     /**
@@ -61,6 +86,9 @@ class KeywordController extends Controller
      */
     public function destroy(Keyword $keyword)
     {
-        //
+        $keyword->delete();
+
+        return redirect()->route('admin.keyword.index')
+            ->with('message', 'Keyword deleted successfully.');
     }
 }

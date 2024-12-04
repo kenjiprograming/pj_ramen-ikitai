@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\KeywordController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\ApiTestController;
@@ -138,6 +139,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/category/{category}', [CategoryController::class, 'destroy'])
             ->name('category.destroy');
+
+        // ----- keyword --------------------
+        Route::get('/keyword', [KeywordController::class, 'index'])
+            ->name('keyword.index');
+
+        Route::get('/keyword/create', [KeywordController::class, 'create'])
+            ->name('keyword.create');
+
+        Route::post('/keyword/create', [KeywordController::class, 'store'])
+            ->name('keyword.store');
+
+        Route::get('/keyword/{keyword}/edit', [KeywordController::class, 'edit'])
+            ->name('keyword.edit');
+
+        Route::put('/keyword/{keyword}/edit', [KeywordController::class, 'update'])
+            ->name('keyword.update');
+
+        Route::delete('/keyword/{keyword}', [KeywordController::class, 'destroy'])
+            ->name('keyword.destroy');
 
     });
 });
