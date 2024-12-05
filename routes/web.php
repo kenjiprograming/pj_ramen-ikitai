@@ -104,6 +104,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/shop/{shop}', [ShopController::class, 'destroy'])
             ->name('shop.destroy');
 
+        // ----- item --------------------
         Route::get('/item', [ItemController::class, 'index'])
             ->name('item.index');
 
@@ -122,6 +123,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/item/{item}', [ItemController::class, 'destroy'])
             ->name('item.destroy');
 
+        // ----- category --------------------
         Route::get('/category', [CategoryController::class, 'index'])
             ->name('category.index');
 

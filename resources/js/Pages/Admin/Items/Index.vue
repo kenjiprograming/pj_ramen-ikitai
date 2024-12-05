@@ -6,6 +6,11 @@ defineProps({ items: Object })
 const page = usePage()
 
 const form = useForm({});
+
+const getKeywordNames = (keywords) => {
+    return keywords.map(keyword => keyword.name).join(', ');
+};
+
 const deleteItem = (item) => {
     form.delete(route('admin.item.destroy', item), {
         preserveScroll: true,
@@ -92,6 +97,7 @@ const deleteItem = (item) => {
                             <th class="table-header">価格</th>
                             <th class="table-header">商品画像</th>
                             <th class="table-header">店名</th>
+                            <th class="table-header">キーワード</th>
                             <th class="table-header">操作</th>
                         </tr>
                     </thead>
@@ -103,13 +109,14 @@ const deleteItem = (item) => {
                         h-14
                         ">
                             <td class="table-cell w-2/12 text-center">{{ item.name }}</td>
-                            <td class="table-cell w-2/12 text-center">{{ item.price }}</td>
-                            <td class="table-cell w-3/12 text-center">
-                                <img :src="item.image" alt="image"
+                            <td class="table-cell w-1/12 text-center">{{ item.price }}</td>
+                            <td class="table-cell w-4/12 text-center">
+                                <img :src="`/upload/${item.image}`" alt="image"
                                    class="border-b border-black" />
                             </td>
                             <td class="table-cell w-1/12 text-center">{{ item.shop.name }}</td>
-                            <td class="table-cell w-2/12 text-center">
+                            <td class="table-cell w-3/12 text-center">{{ getKeywordNames(item.keywords) }}</td>
+                            <td class="table-cell w-1/12 text-center">
                                 <div class="
                                 flex justify-evenly
                                 ">

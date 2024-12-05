@@ -11,7 +11,7 @@ class UpdateItemRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,11 @@ class UpdateItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric'],
+            'shop_id' => ['required', 'exists:shops,id'],
+            'keyword_ids' => ['required', 'exists:keywords,id'],
+            'old_image' => ['required'],
         ];
     }
 }

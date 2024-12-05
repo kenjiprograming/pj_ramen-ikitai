@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreItemRequest;
 use App\Http\Requests\UpdateItemRequest;
+use App\Models\Category;
 use App\Models\Item;
 use App\Models\Shop;
 use Inertia\Inertia;
@@ -17,7 +18,7 @@ class ItemController extends Controller
      */
     public function index()
     {
-        $items = Item::with('shop')->orderBy('id', 'desc')->get();
+        $items = Item::with('shop')->with('keywords')->orderBy('id', 'desc')->get();
 
         return Inertia::render('Admin/Items/Index', [
             'items' => $items,
@@ -30,9 +31,11 @@ class ItemController extends Controller
     public function create()
     {
         $shops = Shop::all();
+        $categories = Category::with('keywords')->get()->all();
 
         return Inertia::render('Admin/Items/Create', [
                 'shops' => $shops,
+                'categories' => $categories,
             ]
         );
     }
@@ -43,6 +46,7 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request)
     {
         $formData = $request->validated();
+        $keywordIds = $formData['keyword_ids'];
 
         if ($image = $request->file('image')) {
             $imageName = $image->getFilename().'.'. $image->getClientOriginalExtension();
@@ -57,7 +61,9 @@ class ItemController extends Controller
             $formData['image'] = $imageName;
         }
 
-        Item::create($formData);
+        unset($formData['keyword_ids']);
+        $item = Item::create($formData);
+        $item->keywords()->sync($keywordIds);
 
         return to_route('admin.item.index')
             ->with('message', 'Item created successfully.');
@@ -76,8 +82,14 @@ class ItemController extends Controller
      */
     public function edit(Item $item)
     {
+        $item->load('keywords');
+        $shops = Shop::all();
+        $categories = Category::with('keywords')->get()->all();
+
         return Inertia::render('Admin/Items/Edit', [
             'item' => $item,
+            'shops' => $shops,
+            'categories' => $categories,
         ]);
     }
 
@@ -108,6 +120,7 @@ class ItemController extends Controller
         unset($formData['old_image']);
 
         $item->update($formData);
+        $item->keywords()->sync($formData['keyword_ids']);
 
         return to_route('admin.item.index')
             ->with('message', 'Item updated successfully.');

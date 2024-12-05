@@ -3,17 +3,18 @@ import { ref } from 'vue';
 import { Head, Link, useForm, router } from '@inertiajs/vue3';
 
 const props = defineProps({
-    shop: Object
+    item: Object,
+    shops: Object,
+    categories: Object,
 })
 
 const form = useForm({
-    name:      props.shop.name,
-    address:   props.shop.address,
-    url:       props.shop.url,
-    latlon:    props.shop.latlon,
-    parking:   props.shop.parking,
-    image:     null,
-    old_image: props.shop.image,
+    name:        props.item.name,
+    price:       props.item.price,
+    shop_id:     props.item.shop_id,
+    keyword_ids: props.item.keywords.map(keyword => keyword.id),
+    image:       null,
+    old_image:   props.item.image,
 })
 
 const imagePreview = ref('');
@@ -30,28 +31,26 @@ const handleFileChange = (event) => {
 }
 
 const submit = () => {
-    router.post(route('admin.shop.update', props.shop), {
+    router.post(route('admin.item.update', props.item), {
         _method: 'put',
-        name:      form.name,
-        address:   form.address,
-        url:       form.url,
-        latlon:    form.latlon,
-        parking:   form.parking,
-        image:     form.image,
-        old_image: form.old_image,
+        name:        form.name,
+        price:       form.price,
+        shop_id:     form.shop_id,
+        keyword_ids: form.keyword_ids,
+        image:       form.image,
+        old_image:   form.old_image,
     });
 }
-
 </script>
 
 <template>
 
-    <Head title="【店】編集画面" />
+    <Head title="【商品】編集画面" />
 
     <div class="bg-gray-200 py-6">
         <h1 class="bg-white w-11/12 h-32 mx-auto rounded-xl
         text-center content-center text-black text-xl font-bold">
-            【店】編集画面</h1>
+            【商品】編集画面</h1>
     </div>
 
     <div class="bg-gray-200 py-4">
@@ -70,54 +69,53 @@ const submit = () => {
                     <div class="flex flex-col">
 
                         <div class="mb-6">
-                            <div class="mb-2 font-medium">店名
+                            <div class="mb-2 font-medium">商品名
                                 <span class="text-red-600 text-xs">必須</span></div>
                             <div v-if="form.errors.name" class="text-red-500">
                                 {{ form.errors.name }}</div>
-                            <input type="text" v-model="form.name" placeholder="甘藍屋"
-                                class="py-2 px-3 w-full border-gray-300 rounded-lg">
+                            <input type="text" v-model="form.name" placeholder="魚介つけ麺"
+                                   class="py-2 px-3 w-full border-gray-300 rounded-lg">
                         </div>
 
                         <div class="mb-6">
-                            <div class="mb-2 font-medium">住所
+                            <div class="mb-2 font-medium">価格
                                 <span class="text-red-600 text-xs">必須</span></div>
-                            <div v-if="form.errors.address" class="text-red-500">
-                                {{ form.errors.address }}</div>
-                            <input type="text" v-model="form.address" placeholder="静岡県浜松市中央区大蒲町８３−１８"
-                                class="py-2 px-3 w-full border-gray-300 rounded-lg">
+                            <div v-if="form.errors.price" class="text-red-500">
+                                {{ form.errors.price }}</div>
+                            <input type="text" v-model="form.price" placeholder="850"
+                                   class="py-2 px-3 w-full border-gray-300 rounded-lg">
                         </div>
 
                         <div class="mb-6">
-                            <div class="mb-2 font-medium">食べログURL</div>
-                            <div v-if="form.errors.url" class="text-red-500">
-                                {{ form.errors.url }}</div>
-                            <input type="text" v-model="form.url" placeholder="https://tabelog.com/shizuoka/A2202/A220201/22019201/"
-                                class="py-2 px-3 w-full border-gray-300 rounded-lg">
+                            <div class="mb-2 font-medium">店名</div>
+                            <div v-if="form.errors.shop_id" class="text-red-500">
+                                {{ form.errors.shop_id }}</div>
+                            <select v-model="form.shop_id" class="py-2 px-3 w-full border-gray-300 rounded-lg">
+                                <option value="">選択してください</option>
+                                <option v-for="shop in shops" :value="shop.id">{{ shop.name }}</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6" v-for="category in categories" :key="category.id">
+                            <div class="mb-2 font-medium">{{ category.name }}</div>
+                            <div v-if="form.errors.keyword_ids" class="text-red-500">
+                                {{ form.errors.keyword_ids }}</div>
+                            <div class="flex">
+                                <template v-for="keyword in category.keywords" :key="keyword.id">
+                                    <div class="me-4">
+                                        <input type="checkbox" :value="keyword.id" v-model="form.keyword_ids" class="me-1">
+                                        <label>{{ keyword.name }}</label>
+                                    </div>
+                                </template>
+                            </div>
                         </div>
 
                         <div class="mb-6">
-                            <div class="mb-2 font-medium">緯度・経度
-                                <span class="text-red-600 text-xs">必須</span></div>
-                            <div v-if="form.errors.latlon" class="text-red-500">
-                                {{ form.errors.latlon }}</div>
-                            <input type="text" v-model="form.latlon" placeholder="34.71530355344382, 137.76362938323024"
-                                class="py-2 px-3 w-full border-gray-300 rounded-lg">
-                        </div>
-
-                        <div class="mb-6">
-                            <div class="mb-2 font-medium">駐車場</div>
-                            <div v-if="form.errors.parking" class="text-red-500">
-                                {{ form.errors.parking }}</div>
-                            <input type="text" v-model="form.parking" placeholder="目の前4台、第二5台"
-                                class="py-2 px-3 w-full border-gray-300 rounded-lg">
-                        </div>
-
-                        <div class="mb-6">
-                            <div class="mb-2 font-medium">画像</div>
+                            <div class="mb-2 font-medium">商品画像</div>
                             <div v-if="form.errors.image" class="text-red-500">
                                 {{ form.errors.image }}</div>
                             <input type="file" name="image" @input="handleFileChange"
-                                class="mb-2 py-2 border-gray-300 rounded-lg">
+                                   class="mb-2 py-2 border-gray-300 rounded-lg">
                             <div class="w-80">
                                 <img v-if="imagePreview" :src="imagePreview" alt="">
                                 <img v-else-if="form.old_image" :src="'/upload/'+form.old_image" alt="">
@@ -129,7 +127,7 @@ const submit = () => {
                             <button type="submit" class="font-medium text-gray-600rounded-md
                                 curosor-pointer px-3 py-1 border border-gray-500
                                 hover:bg-gray-500 hover:text-white transition-all">
-                                登録
+                                更新
                             </button>
                         </div>
                     </div>

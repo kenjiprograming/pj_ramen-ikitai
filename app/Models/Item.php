@@ -20,4 +20,9 @@ class Item extends Model
     {
         return $this->belongsTo(Shop::class);
     }
+
+    public function keywords()
+    {
+        return $this->belongsToMany(Keyword::class, 'item_keyword');
+    }
 }

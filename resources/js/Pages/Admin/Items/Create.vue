@@ -3,73 +3,16 @@ import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const props = defineProps({
-    shops: Object
+    shops: Object,
+    categories: Object,
 })
-
-const categories = [
-    '味', '種類', '濃淡',
-]
-
-const keywords_taste = [
-    {
-        id: 1,
-        name: '塩'
-    },
-    {
-        id: 2,
-        name: '醤油'
-    },
-    {
-        id: 3,
-        name: '豚骨'
-    },
-    {
-        id: 4,
-        name: 'みそ'
-    }
-];
-const keywords_kind = [
-    {
-        id: 1,
-        name: '細麺'
-    },
-    {
-        id: 2,
-        name: '太麺'
-    },
-    {
-        id: 3,
-        name: 'つけ麺'
-    },
-    {
-        id: 4,
-        name: 'ちぢれ麺'
-    }
-];
-const keywords_texture = [
-    {
-        id: 1,
-        name: 'こってり'
-    },
-    {
-        id: 2,
-        name: 'ドロドロ'
-    },
-    {
-        id: 3,
-        name: 'あっさり'
-    }
-];
 
 const form = useForm({
     name: null,
     price: null,
-    image: null,
     shop_id: null,
-
-    taste: null,
-    kind: null,
-    texture: null,
+    keyword_ids: [],
+    image: null,
 })
 
 const imagePreview = ref('');
@@ -144,34 +87,18 @@ const submit = () => {
                             </select>
                         </div>
 
-                        <div class="mb-6">
-                            <div class="mb-2 font-medium">味</div>
-                            <div v-if="form.errors.taste" class="text-red-500">
-                                {{ form.errors.taste }}</div>
-                            <select v-model="form.taste" class="py-2 px-3 w-full border-gray-300 rounded-lg">
-                                <option value="">選択してください</option>
-                                <option v-for="taste in keywords_taste" :value="taste.id">{{ taste.name }}</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-6">
-                            <div class="mb-2 font-medium">種類</div>
-                            <div v-if="form.errors.kind" class="text-red-500">
-                                {{ form.errors.kind }}</div>
-                            <select v-model="form.kind" class="py-2 px-3 w-full border-gray-300 rounded-lg">
-                                <option value="">選択してください</option>
-                                <option v-for="kind in keywords_kind" :value="kind.id">{{ kind.name }}</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-6">
-                            <div class="mb-2 font-medium">濃淡</div>
-                            <div v-if="form.errors.texture" class="text-red-500">
-                                {{ form.errors.texture }}</div>
-                            <select v-model="form.texture" class="py-2 px-3 w-full border-gray-300 rounded-lg">
-                                <option value="">選択してください</option>
-                                <option v-for="texture in keywords_texture" :value="texture.id">{{ texture.name }}</option>
-                            </select>
+                        <div class="mb-6" v-for="category in categories" :key="category.id">
+                            <div class="mb-2 font-medium">{{ category.name }}</div>
+                            <div v-if="form.errors.keyword_ids" class="text-red-500">
+                                {{ form.errors.keyword_ids }}</div>
+                            <div class="flex">
+                                <template v-for="keyword in category.keywords" :key="keyword.id">
+                                    <div class="me-4">
+                                        <input type="checkbox" :value="keyword.id" v-model="form.keyword_ids" class="me-1">
+                                        <label>{{ keyword.name }}</label>
+                                    </div>
+                                </template>
+                            </div>
                         </div>
 
                         <div class="mb-6">
