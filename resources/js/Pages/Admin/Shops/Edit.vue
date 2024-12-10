@@ -127,7 +127,7 @@ const submit = () => {
 
                         <div>
                             <button type="submit" class="font-medium text-gray-600rounded-md
-                                curosor-pointer px-3 py-1 border border-gray-500
+                                cursor-pointer px-3 py-1 border border-gray-500
                                 hover:bg-gray-500 hover:text-white transition-all">
                                 登録
                             </button>
