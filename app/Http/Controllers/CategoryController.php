@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class CategoryController extends Controller
@@ -85,5 +87,16 @@ class CategoryController extends Controller
 
         return to_route('admin.category.index')
             ->with('message', 'Category deleted successfully.');
+    }
+
+    static public function generate()
+    {
+        $categories = Category::all();
+
+        foreach ($categories as $category) {
+            $category->load('keywords');
+        }
+
+        Storage::put('categories.txt', json_encode($categories));
     }
 }

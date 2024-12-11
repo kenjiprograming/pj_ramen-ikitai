@@ -86,6 +86,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/article/{article}', [ArticleController::class, 'destroy'])
             ->name('article.destroy');
 
+        // ----- shop --------------------
         Route::get('/shop', [ShopController::class, 'index'])
             ->name('shop.index');
 
@@ -103,6 +104,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/shop/{shop}', [ShopController::class, 'destroy'])
             ->name('shop.destroy');
+
+        Route::get('/shop/generate', [ShopController::class, 'generate'])
+            ->name('shop.generate');
 
         // ----- item --------------------
         Route::get('/item', [ItemController::class, 'index'])
@@ -123,6 +127,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/item/{item}', [ItemController::class, 'destroy'])
             ->name('item.destroy');
 
+        Route::get('/item/generate', [ItemController::class, 'generate'])
+            ->name('item.generate');
+
         // ----- category --------------------
         Route::get('/category', [CategoryController::class, 'index'])
             ->name('category.index');
@@ -141,6 +148,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::delete('/category/{category}', [CategoryController::class, 'destroy'])
             ->name('category.destroy');
+//
+//        Route::get('/category/generate', [CategoryController::class, 'generate'])
+//            ->name('category.generate');
 
         // ----- keyword --------------------
         Route::get('/keyword', [KeywordController::class, 'index'])
@@ -169,7 +179,7 @@ Route::prefix('ramen')->name('ramen.')->group(function () {
     Route::get('/', [FrontRamenController::class, 'index'])
         ->name('index');
 
-    Route::get('/search', [FrontRamenController::class, 'search'])
+    Route::post('/search', [FrontRamenController::class, 'search'])
         ->name('search');
 
     Route::get('/show', [FrontRamenController::class, 'show'])

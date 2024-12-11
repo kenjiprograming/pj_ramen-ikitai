@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -136,6 +137,9 @@ class RamenController extends Controller
         Storage::put('article.txt', json_encode($articles));
 
         $this->export();
+
+        // CategoryControllerのgenerate()を実行
+        CategoryController::generate();
 
         return to_route('admin.ramen.index')
             ->with('message', 'Ramen Generate Successfully');
