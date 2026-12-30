@@ -113,3 +113,4 @@ npm run build
 ```
 
 Cloudflare Workers の本番環境に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY` を設定します。公開前に PDF リンク・favicon・画像・検索・記事・管理画面を確認してください。
+
