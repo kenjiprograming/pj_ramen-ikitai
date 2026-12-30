@@ -105,6 +105,7 @@ npx wrangler dev --local
 - `ramen.txt` と DB の差分を確認し、公開する店舗を確定します。営業時間は `time`、開店日は `date`、定休日はカンマ区切りから曜日の配列に変換します。開店日と2枠目の空欄は NULL にします。
 - 記事は公開中の HTML と DB を照合し、公開する記事の `published` を true にします。商品・カテゴリ・キーワード・決済方法と中間テーブルも移行します。
 - ラーメンと店舗の画像を `ramen-images` にアップロードし、各行の `image` にバケット内のパスを保存します。新規登録時は `ramens/` または `shops/` 配下に一意のファイル名を作ります。
+- ConoHa からの移行では、スナップショットから [scripts/prepare-conoha.py](scripts/prepare-conoha.py) で `import.sql`・`manifest.json`・画像一式を生成し、[scripts/upload-conoha-images.mjs](scripts/upload-conoha-images.mjs) で画像投入後、DB に SQL を適用して [scripts/verify-conoha-migration.mjs](scripts/verify-conoha-migration.mjs) で照合します。生成物やバックアップは Git に含めず、移行後に削除します。
 - `public/pdf/site-policy.pdf`、`public/pdf/privacy-policy.pdf`、`public/favicon.ico` は Git で管理し、通常のビルドに含めます。PDF と favicon を更新する場合は、バックアップの `public` ディレクトリから取り込み、変更を確認してコミットします。
 
 ```sh
