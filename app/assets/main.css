@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@layer base {
+  body { @apply bg-orange-100 text-gray-800; }
+  button, select { @apply cursor-pointer; }
+  button:disabled { @apply cursor-wait opacity-50; }
+  input:not([type=checkbox]), select, textarea {
+    @apply rounded border border-gray-300 bg-white px-3 py-2;
+  }
+}
+
+@layer components {
+  .action { @apply inline-block rounded bg-orange-600 px-4 py-2 font-semibold text-white hover:bg-orange-700; }
+  .article-body { @apply whitespace-pre-line break-words leading-8; }
+  .article-body a { @apply underline; }
+  .article-body h2 { @apply mt-6 text-xl font-bold; }
+  .article-body ul { @apply list-disc pl-6; }
+  .article-body ol { @apply list-decimal pl-6; }
+}
