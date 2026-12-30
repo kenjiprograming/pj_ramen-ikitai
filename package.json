@@ -7,7 +7,7 @@
     "build": "nuxt build",
     "typecheck": "nuxt typecheck",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "supabase:start": "supabase start",
+    "supabase:start": "node scripts/start-supabase.mjs",
     "supabase:stop": "supabase stop",
     "import:assets": "node scripts/import-assets.mjs"
   },

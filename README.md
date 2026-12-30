@@ -2,23 +2,51 @@
 
 浜松市のラーメン店を検索できるサイトです。v3.0.0 は Nuxt 4、Vue 3、TypeScript、Tailwind CSS、Supabase、Cloudflare Workers で動作します。
 
-## ローカル起動
+## ローカル開発
 
-Node.js 22.23.5 と Docker Desktop を使用します。Docker を起動し、リポジトリのルートで実行します。
+Node.js 22.23.5 と Docker Desktop を使用します。
+
+### 初回セットアップ
+
+Docker Desktop を起動し、リポジトリのルートで実行します。
 
 ```sh
 npm ci
-npm run supabase:start
 cp .env.example .env
+npm run supabase:start
 ```
 
-起動時に表示される **Publishable key** を `.env` の `NUXT_PUBLIC_SUPABASE_KEY` に設定します。API は `http://127.0.0.1:55321`、DB はポート 55322、Studio は 55323、メール確認は 55324 です。公開設定に Secret key や service_role を入れないでください。
+初回は空の DB が作成されます。起動時に表示される **Publishable key** を `.env` の `NUXT_PUBLIC_SUPABASE_KEY` に設定します。Secret key や service_role は公開設定に入れないでください。
+
+初回の設定を終えたら `npm run dev` で Nuxt を起動します。
+
+### 日常の起動
+
+Docker Desktop を起動し、プロジェクトのルートで次の順に実行します。
 
 ```sh
+npm run supabase:start
 npm run dev
 ```
 
-[公開サイト](http://localhost:3000/ramen) と [管理者ログイン](http://localhost:3000/login) を開きます。初回起動時は空の DB です。停止は `npm run supabase:stop` で行います。
+`npm run supabase:start` はこのプロジェクトの Supabase を起動し、Docker Desktop 起動時の自動再起動を無効にします。すでに Supabase が動いていれば、`npm run dev` だけで開発を始められます。
+
+### 停止
+
+Nuxt を実行しているターミナルで `Ctrl+C` を押し、同じフォルダで次を実行します。
+
+```sh
+npm run supabase:stop
+```
+
+### 接続先
+
+- [公開サイト](http://localhost:3000/ramen)
+- [管理者ログイン](http://localhost:3000/login)
+- [Supabase Studio](http://127.0.0.1:55323)
+- [メール確認](http://127.0.0.1:55324)
+
+API は `http://127.0.0.1:55321`、DB はポート 55322 です。
 
 ## 管理者の作成
 
