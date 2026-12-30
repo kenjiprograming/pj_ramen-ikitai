@@ -5,6 +5,7 @@ ramens.json and articles.json exported from the restored MySQL database.
 Upload the generated images to ramen-images before applying import.sql.
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -109,6 +110,27 @@ def import_sql(ramens, articles):
     return "\n".join(lines + ["COMMIT;", ""])
 
 
+def build_manifest(ramens, articles, images):
+    image_entries = [
+        {
+            "ramen_id": key,
+            "path": row["image"],
+            "size": len(images[row["image"]]),
+            "sha256": hashlib.sha256(images[row["image"]]).hexdigest(),
+        }
+        for key, row in sorted(ramens.items())
+        if row["image"]
+    ]
+    return {
+        "ramen_ids": sorted(ramens),
+        "ramen_next_id": max(ramens) + 1,
+        "published_article_ids": sorted(key for key, row in articles.items() if row["published"]),
+        "draft_article_ids": sorted(key for key, row in articles.items() if not row["published"]),
+        "article_next_id": max(articles) + 1,
+        "images": image_entries,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
@@ -126,8 +148,10 @@ def main():
     for name, data in images.items():
         (args.output / name).write_bytes(data)
     (args.output / "import.sql").write_text(import_sql(ramens, articles), encoding="utf-8")
+    manifest = build_manifest(ramens, articles, images)
+    (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Ramens: {len(ramens)}, images: {len(images)}, articles: {len(articles)}")
-    print("Draft IDs:", [key for key, row in articles.items() if not row["published"]])
+    print("Draft IDs:", manifest["draft_article_ids"])
 
 
 if __name__ == "__main__":
