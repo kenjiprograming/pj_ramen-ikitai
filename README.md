@@ -78,6 +78,14 @@ npx wrangler dev --local
 
 管理者で画像付きのラーメンを作成し、公開画面で検索、詳細表示、画像の差し替えと削除を確認します。記事を下書きで保存し、未ログインのブラウザで詳細 URL が 404 になることを確認してから公開します。
 
+## 本番 Supabase（prd）
+
+環境構成は `local` と `prd` の 2 環境（`stg` 環境なし）です。本番用プロジェクトは東京リージョン（`ap-northeast-1`）の `ramen-ikitai-prd` を使用します。
+
+- **スキーマ・設定の反映と確認**: 変更はローカルで検証したうえで、マイグレーションは `supabase db push`、リモート設定の差分確認は `supabase config diff` を使用します。
+- **認証・管理者管理**: 公開サインアップは無効（`enable_signup = false`）を維持します。管理者は Supabase Dashboard の Authentication から作成し、SQL Editor で対象ユーザーの `raw_app_meta_data` に `{"ramen_admin": true}` を設定します。
+- **Cloudflare Workers への接続情報**: 本番環境には `NUXT_PUBLIC_SUPABASE_URL` と公開用の **Publishable key**（`sb_publishable_...`）を `NUXT_PUBLIC_SUPABASE_KEY` として設定します。Secret key や `service_role` キーは使用せず、秘密情報は Git・GitHub に記載しません。
+
 ## 旧サイトからの移行
 
 本番データの移行と DNS 切り替えは [Issue #1](https://github.com/kenjiprograming/pj_ramen-ikitai/issues/1) で行います。
