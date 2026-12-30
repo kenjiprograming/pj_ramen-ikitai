@@ -6,6 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    { "pattern": "www.ramen-ikitai.com", "custom_domain": true },
+    { "pattern": "ramen-ikitai.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".output/public",
     "binding": "ASSETS"
