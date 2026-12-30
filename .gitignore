@@ -10,4 +10,3 @@ supabase/.branches/
 public/image/*
 !public/image/area.png
 !public/image/noimg.png
-public/favicon.ico
