@@ -91,6 +91,7 @@ npx wrangler dev --local
 デプロイと PR Preview は **Cloudflare Workers Builds**（GitHub 連携）、PR・`master` の自動テストとビルド検証は **GitHub Actions**（`.github/workflows/ci.yml`）で行います。
 
 - **対象 Worker**: `ramen-ikitai-prd`（`wrangler.jsonc` で `name: "ramen-ikitai-prd"` を指定）
+- **本番ドメイン**: `https://www.ramen-ikitai.com`（`wrangler.jsonc` の `routes` で `www.ramen-ikitai.com`・`ramen-ikitai.com` を Custom Domain として紐付け、`ramen-ikitai.com` は `server/middleware/canonical-host.ts` で `https://www.ramen-ikitai.com` へ 301 リダイレクト。Cloudflare SSL/TLS の「常に HTTPS を使用」を有効化）
 - **ビルドコマンド**: `npm run build`
 - **本番デプロイ（`master` マージ時）**: `npx wrangler deploy`
 - **PR / 非本番ブランチ Preview**: `npx wrangler preview`（`wrangler.jsonc` の `previews` ブロックを使用）
