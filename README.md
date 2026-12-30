@@ -58,10 +58,10 @@ npx wrangler dev --local
 - `ramen.txt` と DB の差分を確認し、公開する店舗を確定します。営業時間は `time`、開店日は `date`、定休日はカンマ区切りから曜日の配列に変換します。開店日と2枠目の空欄は NULL にします。
 - 記事は公開中の HTML と DB を照合し、公開する記事の `published` を true にします。商品・カテゴリ・キーワード・決済方法と中間テーブルも移行します。
 - ラーメンと店舗の画像を `ramen-images` にアップロードし、各行の `image` にバケット内のパスを保存します。新規登録時は `ramens/` または `shops/` 配下に一意のファイル名を作ります。
-- 旧サイトの `public` ディレクトリを取得し、下記のコマンドで PDF 2件と favicon を取り込んでからビルドします。旧リポジトリの `public/favicon.ico` は空で、実ファイルは `public/image/favicon.ico` を参照していました。
+- バックアップの `public` ディレクトリから、手元にあるファイルを取り込んで再ビルドします。対象は `pdf/site-policy.pdf`、`pdf/privacy-policy.pdf`、`image/favicon.ico` です。ビルド時に存在する PDF だけをフッターに表示し、favicon がない場合はサイトのロゴを使用します。取り込んだファイルは Git 管理外なので、デプロイ用のビルド環境にも配置します。
 
 ```sh
-npm run import:assets -- /path/to/legacy/public
+npm run import:assets -- /path/to/backup/public
 npm run build
 ```
 
