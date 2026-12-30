@@ -2,7 +2,7 @@
 import type { AdminRecord, Section } from '~/utils/admin'
 
 const props = defineProps<{ section: Section, record?: AdminRecord }>()
-const { $supabase } = useNuxtApp()
+const supabase = requireSupabase()
 const section = useRoute().params.section
 const { table, title, image: imageSettings, duplicateMessage } = props.section
 const record = props.record
@@ -91,22 +91,22 @@ async function save() {
     const values = fields()
     let image = clearImage.value ? null : oldImage
     if (imageSettings) {
-      if (file.value) image = await uploadImage($supabase, file.value, imageSettings)
+      if (file.value) image = await uploadImage(supabase, file.value, imageSettings)
       values.image = image
     }
-    const query = $supabase.from(table)
+    const query = supabase.from(table)
     const result = record
       ? await query.update(values).eq('id', record.data.id).select().single()
       : await query.insert(values).select().single()
     if (result.error) {
       error.value = result.error.code === '23505' && duplicateMessage
         ? duplicateMessage : '保存できませんでした。入力内容を確認してください。'
-      if (image && image !== oldImage && result.error.code && !await removeImage($supabase, image)) {
+      if (image && image !== oldImage && result.error.code && !await removeImage(supabase, image)) {
         error.value += ` 新しい画像を削除できませんでした。Storage を確認してください。 ${image}`
       }
       return
     }
-    if (oldImage && oldImage !== image && !await removeImage($supabase, oldImage)) {
+    if (oldImage && oldImage !== image && !await removeImage(supabase, oldImage)) {
       notice.value = `保存しましたが、旧画像を削除できませんでした。Storage を確認してください。 ${oldImage}`
     }
     await navigateTo(`/admin/${section}`)

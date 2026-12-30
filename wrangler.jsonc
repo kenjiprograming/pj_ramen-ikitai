@@ -1,7 +1,25 @@
 {
-  "name": "ramen-ikitai",
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ramen-ikitai-prd",
   "main": ".output/server/index.mjs",
-  "compatibility_date": "2026-01-01",
+  "compatibility_date": "2026-04-01",
   "compatibility_flags": ["nodejs_compat"],
-  "assets": { "directory": ".output/public", "binding": "ASSETS" }
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "STAGE": "prd",
+    "NUXT_PUBLIC_PREVIEW_MODE": "false"
+  },
+  "previews": {
+    "vars": {
+      "STAGE": "preview",
+      "NUXT_PUBLIC_PREVIEW_MODE": "true",
+      "NUXT_PUBLIC_SUPABASE_URL": "",
+      "NUXT_PUBLIC_SUPABASE_KEY": ""
+    }
+  }
 }

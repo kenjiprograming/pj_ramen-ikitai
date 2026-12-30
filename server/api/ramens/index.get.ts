@@ -3,6 +3,7 @@ import { matches } from '~~/shared/utils/search'
 import { recentCutoff } from '~~/shared/utils/japanTime'
 
 export default defineEventHandler(async (event) => {
+  if (isPreviewRequest(event)) return []
   const database = publicDatabase(event)
   const query = getQuery(event)
   const results: Ramen[] = []

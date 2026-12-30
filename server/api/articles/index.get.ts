@@ -1,6 +1,7 @@
 import type { ArticleSummary } from '~~/shared/types/records'
 
 export default defineEventHandler(async (event): Promise<ArticleSummary[]> => {
+  if (isPreviewRequest(event)) return []
   const database = publicDatabase(event)
   const latest = getQuery(event).latest === 'true'
   const results: ArticleSummary[] = []

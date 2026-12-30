@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { isPreviewMode } from '~~/shared/utils/preview'
+
 useHead({ title: '管理者ログイン | ラーメンイキタイ' })
 const { $supabase } = useNuxtApp()
+const preview = computed(() => isPreviewMode(useRuntimeConfig().public.previewMode))
+const disabled = computed(() => preview.value || !$supabase)
 const email = ref('')
 const password = ref('')
 const failed = ref(false)
 const busy = ref(false)
 
 async function login() {
+  if (disabled.value || !$supabase) return
   busy.value = true
   failed.value = false
   try {
@@ -26,11 +31,21 @@ async function login() {
 </script>
 
 <template>
-  <form class="mx-auto grid max-w-sm gap-4 rounded bg-white p-6" @submit.prevent="login">
+  <section v-if="preview" class="mx-auto grid max-w-sm gap-4 rounded bg-white p-6">
     <h1 class="text-xl font-bold">管理者ログイン</h1>
-    <label>メールアドレス<input v-model="email" class="w-full" type="email" autocomplete="username" required></label>
-    <label>パスワード<input v-model="password" class="w-full" type="password" autocomplete="current-password" required></label>
+    <p role="status" class="text-amber-900">
+      Preview 環境では本番データ保護のため、ログインおよび管理画面は無効です。DB・Auth・Storage の検証はローカル Supabase 環境で行ってください。
+    </p>
+    <NuxtLink to="/ramen" class="action text-center">トップへ戻る</NuxtLink>
+  </section>
+  <form v-else class="mx-auto grid max-w-sm gap-4 rounded bg-white p-6" @submit.prevent="login">
+    <h1 class="text-xl font-bold">管理者ログイン</h1>
+    <p v-if="!$supabase" role="alert" class="text-red-700">
+      Supabase の接続設定が見つかりません。環境変数を確認してください。
+    </p>
+    <label>メールアドレス<input v-model="email" class="w-full" type="email" autocomplete="username" required :disabled="disabled"></label>
+    <label>パスワード<input v-model="password" class="w-full" type="password" autocomplete="current-password" required :disabled="disabled"></label>
     <p v-if="failed" class="text-red-700" role="alert">ログインできません。入力内容と管理者権限をご確認ください。</p>
-    <button class="action" :disabled="busy">ログイン</button>
+    <button class="action" :disabled="busy || disabled">ログイン</button>
   </form>
 </template>

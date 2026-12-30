@@ -86,6 +86,17 @@ npx wrangler dev --local
 - **認証・管理者管理**: 公開サインアップは無効（`enable_signup = false`）を維持します。管理者は Supabase Dashboard の Authentication から作成し、SQL Editor で対象ユーザーの `raw_app_meta_data` に `{"ramen_admin": true}` を設定します。
 - **Cloudflare Workers への接続情報**: 本番環境には `NUXT_PUBLIC_SUPABASE_URL` と公開用の **Publishable key**（`sb_publishable_...`）を `NUXT_PUBLIC_SUPABASE_KEY` として設定します。Secret key や `service_role` キーは使用せず、秘密情報は Git・GitHub に記載しません。
 
+## Cloudflare Workers デプロイと PR Preview
+
+デプロイと PR Preview は **Cloudflare Workers Builds**（GitHub 連携）、PR・`master` の自動テストとビルド検証は **GitHub Actions**（`.github/workflows/ci.yml`）で行います。
+
+- **対象 Worker**: `ramen-ikitai-prd`（`wrangler.jsonc` で `name: "ramen-ikitai-prd"` を指定）
+- **ビルドコマンド**: `npm run build`
+- **本番デプロイ（`master` マージ時）**: `npx wrangler deploy`
+- **PR / 非本番ブランチ Preview**: `npx wrangler preview`（`wrangler.jsonc` の `previews` ブロックを使用）
+- **本番の環境変数・シークレット**: Cloudflare の `ramen-ikitai-prd` に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY`（Publishable key のみ）をシークレットとして設定します。シークレットは `wrangler deploy` で上書き・削除されず、`wrangler preview` にも引き継がれません。
+- **Preview の本番保護**: `wrangler.jsonc` の `previews.vars` で `NUXT_PUBLIC_PREVIEW_MODE=true` を設定し、Preview 環境では本番 Supabase へ一切接続せず、`/login` と `/admin` を無効化します。DB・Auth・Storage を伴う検証はローカル Supabase で行います。
+
 ## 旧サイトからの移行
 
 本番データの移行と DNS 切り替えは [Issue #1](https://github.com/kenjiprograming/pj_ramen-ikitai/issues/1) で行います。

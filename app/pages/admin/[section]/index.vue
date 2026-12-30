@@ -2,7 +2,7 @@
 import type { AdminRecord } from '~/utils/admin'
 
 definePageMeta({ layout: 'admin', middleware: 'admin', key: route => route.path })
-const { $supabase } = useNuxtApp()
+const supabase = requireSupabase()
 const { table, title, detail } = useSection()
 const path = useRoute().path.replace(/\/$/, '')
 const rows = ref<AdminRecord[]>([])
@@ -16,7 +16,7 @@ const hasNext = ref(false)
 
 async function load(index: number) {
   const offset = index * pageSize
-  const { data, error: failure } = await $supabase.from(table).select('*')
+  const { data, error: failure } = await supabase.from(table).select('*')
     .order('id', { ascending: false }).range(offset, offset + pageSize)
   if (failure) {
     error.value = '一覧を取得できませんでした。'
@@ -33,13 +33,13 @@ async function remove(record: AdminRecord) {
   busy.value = true
   error.value = ''
   try {
-    const { data, error: failure } = await $supabase.from(table).delete()
+    const { data, error: failure } = await supabase.from(table).delete()
       .eq('id', record.data.id).select().single()
     if (failure) {
       error.value = failure.code === '23503' ? '商品が登録されている店舗は削除できません。' : '削除できませんでした。'
       return
     }
-    if (table !== 'articles' && data.image && !await removeImage($supabase, data.image)) {
+    if (table !== 'articles' && data.image && !await removeImage(supabase, data.image)) {
       error.value = `レコードは削除しましたが、画像の削除に失敗しました。Storage を確認してください。 ${data.image}`
     }
     await load(rows.value.length === 1 ? Math.max(0, page.value - 1) : page.value)
