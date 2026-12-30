@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   nitro: { preset: 'cloudflare_module', cloudflare: { nodeCompat: true } },
   runtimeConfig: {
-    public: { supabaseUrl: 'http://127.0.0.1:55321', supabaseKey: '', policyLinks },
+    public: { supabaseUrl: 'http://127.0.0.1:55321', supabaseKey: '', previewMode: false, policyLinks },
   },
   app: {
     head: {

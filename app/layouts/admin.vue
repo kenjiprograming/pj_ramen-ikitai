@@ -2,7 +2,7 @@
 const { $supabase } = useNuxtApp()
 
 async function logout() {
-  await $supabase.auth.signOut({ scope: 'local' })
+  if ($supabase) await $supabase.auth.signOut({ scope: 'local' })
   await navigateTo('/login')
 }
 </script>
