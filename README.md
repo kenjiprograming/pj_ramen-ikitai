@@ -4,7 +4,7 @@
 
 ## ローカル開発
 
-Node.js 22.23.5 と Docker Desktop を使用します。
+Node.js 22.23.4 と Docker Desktop を使用します。
 
 ### 初回セットアップ
 
