@@ -1,0 +1,24 @@
+<script setup lang="ts">
+const id = useRoute().params.id
+const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
+if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
+useHead({ title: `${ramen.value?.name} | ラーメンイキタイ` })
+</script>
+
+<template>
+  <article v-if="ramen" class="mx-auto max-w-xl rounded bg-white p-6">
+    <h1 class="text-2xl font-bold">{{ ramen.name }}</h1>
+    <p class="my-3 text-orange-800">{{ ramen.type }}・{{ ramen.taste }}</p>
+    <img :src="ramen.image ? imageUrl(ramen.image) : '/image/noimg.png'" :alt="ramen.image ? ramen.name : '画像なし'" class="w-full rounded">
+    <dl class="mt-6 grid grid-cols-[auto_1fr] gap-4">
+      <dt>住所</dt><dd>{{ ramen.address }}</dd>
+      <dt>営業時間</dt>
+      <dd>
+        {{ displayTime(ramen.time_open) }} ～ {{ displayTime(ramen.time_close) }}
+        <div v-if="ramen.time_open_2 && ramen.time_close_2">{{ displayTime(ramen.time_open_2) }} ～ {{ displayTime(ramen.time_close_2) }}</div>
+      </dd>
+      <dt>休業日</dt><dd>{{ ramen.day_close.join('・') || 'なし' }}</dd>
+      <dt>URL</dt><dd><a :href="ramen.url" class="break-all underline" target="_blank">{{ ramen.url }}</a></dd>
+    </dl>
+  </article>
+</template>

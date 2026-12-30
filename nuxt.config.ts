@@ -1,0 +1,24 @@
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-01-01',
+  devtools: { enabled: false },
+  css: ['~/assets/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  nitro: { preset: 'cloudflare_module', cloudflare: { nodeCompat: true } },
+  runtimeConfig: {
+    public: { supabaseUrl: 'http://127.0.0.1:55321', supabaseKey: '' },
+  },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'ja' },
+      title: 'ラーメンイキタイ in 浜松',
+      link: [{ rel: 'icon', href: '/favicon.ico' }],
+    },
+  },
+  routeRules: {
+    '/admin': { ssr: false },
+    '/admin/**': { ssr: false },
+    '/login': { ssr: false },
+  },
+})

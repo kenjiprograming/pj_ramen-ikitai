@@ -1,97 +1,68 @@
 # ラーメンイキタイ
 
-浜松市周辺のラーメン屋さんをまとめるシステムです。
+浜松市のラーメン店を検索できるサイトです。v3.0.0 は Nuxt 4、Vue 3、TypeScript、Tailwind CSS、Supabase、Cloudflare Workers で動作します。
 
-## インストール
+## ローカル起動
 
-```bash
-git clone git@gitlab.com:knowneuroknot.inc1/ramen-ikitai.git
-cd ramen-ikitai
+Node.js 22.23.5 と Docker Desktop を使用します。Docker を起動し、リポジトリのルートで実行します。
+
+```sh
+npm ci
+npm run supabase:start
 cp .env.example .env
-
-docker run --rm \
-    -u "$(id -u):$(id -g)" \
-    -v "$(pwd):/var/www/html" \
-    -w /var/www/html \
-    laravelsail/php82-composer:latest \
-    composer install --ignore-platform-reqs
-
-sail up -d
-sail npm install
-sail npm run dev
-
-# appKeyが無いとなるので、「Generate app key」のボタンを押す。
 ```
 
-## 使い方
+起動時に表示される **Publishable key** を `.env` の `NUXT_PUBLIC_SUPABASE_KEY` に設定します。API は `http://127.0.0.1:55321`、DB はポート 55322、Studio は 55323、メール確認は 55324 です。公開設定に Secret key や service_role を入れないでください。
 
-### リソース管理方法(git)
-
-### ブランチ
-
-- 本流: `master`
-- 新妻: `niizuma_develop`
-- 城所: `kidokoro_develop`
-
-コマンド例:
-
-```bash
-git ch -b kidokoro_develop
+```sh
+npm run dev
 ```
 
-### コミット
+[公開サイト](http://localhost:3000/ramen) と [管理者ログイン](http://localhost:3000/login) を開きます。初回起動時は空の DB です。停止は `npm run supabase:stop` で行います。
 
-[gitmoji](https://gitmoji.dev/)を使ってください。主にコーディングを作る時は :lipstick: を使えばいいです。コマンド例を参考にしてみてください。
+## 管理者の作成
 
-コマンド例：
+[ローカル Studio](http://127.0.0.1:55323) の Authentication → Users からメールアドレスとパスワードを指定し、確認済みのユーザーを作成します。SQL Editor で対象の UUID を指定して管理権限を設定し、ログインし直します。
 
-```bash
-git add .
-git commit -m ":lipstick: <表側>ヘッダーを修正しました。"
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"ramen_admin": true}'::jsonb
+where id = '<ユーザーの UUID>';
 ```
 
-### コマンド一覧
+公開登録は `supabase/config.toml` の `[auth]` で無効にしています。`[auth.email]` はメールログインのため有効にします。管理権限は JWT の `app_metadata.ramen_admin` と RLS で判定します。権限を変更したらセッションを更新してください。
 
-```bash
-# バックエンドの環境を立ち上げる
-sail up -d
+- `/admin/ramen` でラーメンを登録・編集します。保存すると公開画面に反映されます。
+- `/admin/article` の新規記事は下書きです。公開済みの記事だけがトップ・一覧・詳細に表示されます。本文の HTML は表示時に許可されたタグとリンクに限定します。
+- `/admin/shop` で店舗を管理します。登録済みの商品がある店舗は、商品を保護するため削除できません。
+- 画像は公開バケット `ramen-images` に保存します。JPEG、PNG、WebP の各5MB以内で、店舗画像は中央を基準に 465 × 315 に切り抜きます。
 
-# バックエンドの環境を落とす
-sail down
+## 検証
 
-# フロントエンドの環境を立ち上げる（バックエンドの環境が立ち上がった状態で行う）
-sail npm run dev
-
-# フロントエンドの環境を落とす
-CTRL + C
+```sh
+npm test
+npm run typecheck
+npm run build
+npx wrangler dev --local
 ```
 
-### URL一覧
+検索は複数語の AND 条件、昼夜の営業枠、午前0時〜5時の深夜営業を扱います。新着は日本時間で開店日が1年前の同日より後の店舗です。検索結果の詳細と記事は `/detail/ramen-{id}.html`、`/article/ramen-{id}.html`、`/article/ramen-list.html` で確認できます。
 
-管理画面側
+管理者で画像付きのラーメンを作成し、公開画面で検索、詳細表示、画像の差し替えと削除を確認します。記事を下書きで保存し、未ログインのブラウザで詳細 URL が 404 になることを確認してから公開します。
 
-[http://localhost/admin](http://localhost/admin)
+## 旧サイトからの移行
 
-表側
+本番データの移行と DNS 切り替えは [Issue #1](https://github.com/kenjiprograming/pj_ramen-ikitai/issues/1) で行います。
 
-> こちらを今は使う。
+- `supabase/migrations/` を適用し、既存の ID と関連を維持して取り込みます。明示的に ID を指定したテーブルは、取り込み後に ID のシーケンスを最大値に合わせます。
+- `ramen.txt` と DB の差分を確認し、公開する店舗を確定します。営業時間は `time`、開店日は `date`、定休日はカンマ区切りから曜日の配列に変換します。開店日と2枠目の空欄は NULL にします。
+- 記事は公開中の HTML と DB を照合し、公開する記事の `published` を true にします。商品・カテゴリ・キーワード・決済方法と中間テーブルも移行します。
+- ラーメンと店舗の画像を `ramen-images` にアップロードし、各行の `image` にバケット内のパスを保存します。新規登録時は `ramens/` または `shops/` 配下に一意のファイル名を作ります。
+- 旧サイトの `public` ディレクトリを取得し、下記のコマンドで PDF 2件と favicon を取り込んでからビルドします。旧リポジトリの `public/favicon.ico` は空で、実ファイルは `public/image/favicon.ico` を参照していました。
 
-[http://localhost/](http://localhost/)
-
-### 修正対象箇所
-
-```plaintext
-resources/js/Pages/Top.vue
+```sh
+npm run import:assets -- /path/to/legacy/public
+npm run build
 ```
 
-## ラーメンの割り振り
-
-![ramen-chart](./ramen-chart.jpg)
-
-## 参考
-
-- [https://qiita.com/kai_kou/items/bfea0281689b3d376812](https://qiita.com/kai_kou/items/bfea0281689b3d376812)
-
-- [https://zenn.dev/na9/articles/e5d70c156ea141#2.-%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%8B%E3%82%89%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%99%E3%82%8B](https://zenn.dev/na9/articles/e5d70c156ea141#2.-%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%8B%E3%82%89%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%99%E3%82%8B)
-
-- [https://readouble.com/laravel/10.x/ja/sail.html#installing-composer-dependencies-for-existing-projects](https://readouble.com/laravel/10.x/ja/sail.html#installing-composer-dependencies-for-existing-projects)
+Cloudflare Workers の本番環境に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY` を設定します。公開前に PDF リンク・favicon・画像・検索・記事・管理画面を確認してください。
