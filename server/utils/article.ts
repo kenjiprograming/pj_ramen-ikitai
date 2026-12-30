@@ -9,7 +9,13 @@ export function cleanArticle(html: string) {
   })
 }
 
+const excerptOptions = {
+  allowedTags: [],
+  allowedAttributes: {},
+  escapeHtml: (text: string) => text,
+}
+
 export function articleExcerpt(html: string) {
-  const text = sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
-  return text.length > 50 ? text.slice(0, 50) + '…' : text
+  const characters = Array.from(sanitizeHtml(html, excerptOptions))
+  return characters.length > 50 ? characters.slice(0, 50).join('') + '…' : characters.join('')
 }

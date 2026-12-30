@@ -1,5 +1,6 @@
 import type { Ramen } from '~~/shared/types/records'
-import { matches, recentCutoff } from '~~/shared/utils/search'
+import { matches } from '~~/shared/utils/search'
+import { recentCutoff } from '~~/shared/utils/japanTime'
 
 export default defineEventHandler(async (event) => {
   const database = publicDatabase(event)

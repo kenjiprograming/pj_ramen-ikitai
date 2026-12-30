@@ -1,3 +1,5 @@
+import { imageBucket } from './images'
+
 export const types = [
   '濃厚細麺（博多・熊本等）', 'あっさり細麺（旭川・函館等）',
   '濃厚太麺（横浜家系・札幌等）', 'あっさり太麺（喜多方・牛骨等）',
@@ -14,5 +16,5 @@ export function displayTime(time: string) {
 
 export function imageUrl(path: string) {
   const { supabaseUrl } = useRuntimeConfig().public
-  return `${supabaseUrl}/storage/v1/object/public/ramen-images/${path.split('/').map(encodeURIComponent).join('/')}`
+  return `${supabaseUrl.replace(/\/+$/, '')}/storage/v1/object/public/${imageBucket}/${path.split('/').map(encodeURIComponent).join('/')}`
 }

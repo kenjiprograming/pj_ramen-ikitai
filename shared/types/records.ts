@@ -22,6 +22,8 @@ export interface Article {
   updated_at: string
 }
 
+export type ArticleSummary = Pick<Article, 'id' | 'title' | 'updated_at'> & { excerpt: string }
+
 export interface Shop {
   id: number
   name: string

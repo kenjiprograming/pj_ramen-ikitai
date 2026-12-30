@@ -1,3 +1,4 @@
+import { parseRecordId } from '~~/shared/utils/id'
 import { createClient } from '@supabase/supabase-js'
 import type { H3Event } from 'h3'
 
@@ -14,7 +15,7 @@ export function databaseError() {
 }
 
 export function recordId(event: H3Event) {
-  const id = Number(getRouterParam(event, 'id'))
-  if (!Number.isSafeInteger(id) || id < 1) throw createError({ statusCode: 404 })
+  const id = parseRecordId(getRouterParam(event, 'id'))
+  if (id === null) throw createError({ statusCode: 404 })
   return id
 }

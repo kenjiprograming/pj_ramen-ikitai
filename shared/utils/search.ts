@@ -1,19 +1,12 @@
 import type { Ramen } from '../types/records'
 
-export function japanDate(now = new Date()) {
-  return new Date(now.getTime() + 9 * 3600_000).toISOString()
-}
-
-export function recentCutoff(now = new Date()) {
-  const today = new Date(japanDate(now))
-  today.setUTCFullYear(today.getUTCFullYear() - 1)
-  return today.toISOString().slice(0, 10)
-}
+const minutesPerDay = 24 * 60
+const overnightCutoff = 5 * 60
 
 function minutes(time: string) {
   const [hour, minute] = time.split(':').map(Number)
   const value = hour! * 60 + minute!
-  return value <= 300 ? value + 1440 : value
+  return value <= overnightCutoff ? value + minutesPerDay : value
 }
 
 export function matches(ramen: Ramen, query: Record<string, unknown>) {

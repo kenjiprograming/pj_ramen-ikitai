@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const id = useRoute().params.id
+const id = requireRecordId(useRoute().params.id)
 const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
 useHead({ title: `${ramen.value?.name} | ラーメンイキタイ` })

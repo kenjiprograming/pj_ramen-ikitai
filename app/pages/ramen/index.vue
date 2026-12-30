@@ -6,7 +6,7 @@ const { data, error } = await useAsyncData('home', async () => {
   ])
   return { recents, articles }
 })
-if (error.value) throw createError(error.value)
+if (error.value) throw createError({ ...error.value, fatal: true })
 </script>
 
 <template>

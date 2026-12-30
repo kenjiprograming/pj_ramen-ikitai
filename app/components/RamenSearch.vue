@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { japanDate } from '~~/shared/utils/search'
+import { japanTime } from '~~/shared/utils/japanTime'
 
 const props = defineProps<{ expanded?: boolean }>()
 const route = useRoute()
@@ -40,6 +40,6 @@ function search(query: Record<string, string>) {
       </select>
       <button class="action">検索</button>
     </form>
-    <button class="action w-full" @click="search({ time: japanDate().slice(11, 16) })">現在営業中のお店一覧 →</button>
+    <button class="action w-full" @click="search({ time: japanTime() })">現在営業中のお店一覧 →</button>
   </details>
 </template>

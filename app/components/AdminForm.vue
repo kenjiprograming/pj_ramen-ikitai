@@ -1,48 +1,66 @@
 <script setup lang="ts">
 import type { AdminRecord, Section } from '~/utils/admin'
 
-const props = defineProps<{ section: typeof sections[Section], record?: AdminRecord }>()
+const props = defineProps<{ section: Section, record?: AdminRecord }>()
 const { $supabase } = useNuxtApp()
 const section = useRoute().params.section
-const { table, title } = props.section
+const { table, title, image: imageSettings, duplicateMessage } = props.section
 const record = props.record
-const ramen = record && 'taste' in record ? record : undefined
-const shop = record && 'latlon' in record ? record : undefined
-const article = record && 'title' in record ? record : undefined
-const oldImage = record && 'image' in record ? record.image : null
+const oldImage = record && record.table !== 'articles' ? record.data.image : null
 const file = ref<File>()
 const clearImage = ref(false)
 const busy = ref(false)
 const error = ref('')
-const form = reactive({
-  title: article?.title ?? '',
-  content: article?.content ?? '',
-  published: article?.published ?? false,
-  name: ramen?.name ?? shop?.name ?? '',
-  address: ramen?.address ?? shop?.address ?? '',
-  url: ramen?.url ?? shop?.url ?? '',
-  latlon: shop?.latlon ?? '',
-  parking: shop?.parking ?? '',
-  type: ramen?.type ?? '',
-  taste: ramen?.taste ?? '',
-  time_open: ramen?.time_open.slice(0, 5) ?? '',
-  time_close: ramen?.time_close.slice(0, 5) ?? '',
-  time_open_2: ramen?.time_open_2?.slice(0, 5) ?? '',
-  time_close_2: ramen?.time_close_2?.slice(0, 5) ?? '',
-  date_open: ramen?.date_open ?? '',
-  day_close: ramen?.day_close ?? [],
-})
+const notice = useState('admin-image-notice', () => '')
 
-function fields(image: string | null): Record<string, unknown> {
+function initialForm() {
   if (table === 'articles') {
+    const article = record?.table === 'articles' ? record.data : undefined
+    return {
+      table, title: article?.title ?? '', content: article?.content ?? '',
+      published: article?.published ?? false,
+    }
+  }
+  const shop = record?.table === 'shops' ? record.data : undefined
+  const ramen = record?.table === 'ramens' ? record.data : undefined
+  const common = {
+    name: ramen?.name ?? shop?.name ?? '',
+    address: ramen?.address ?? shop?.address ?? '',
+    url: ramen?.url ?? shop?.url ?? '',
+  }
+  if (table === 'shops') {
+    return { table, ...common, latlon: shop?.latlon ?? '', parking: shop?.parking ?? '' }
+  }
+  return {
+    table, ...common, type: ramen?.type ?? '', taste: ramen?.taste ?? '',
+    time_open: ramen?.time_open.slice(0, 5) ?? '',
+    time_close: ramen?.time_close.slice(0, 5) ?? '',
+    time_open_2: ramen?.time_open_2?.slice(0, 5) ?? '',
+    time_close_2: ramen?.time_close_2?.slice(0, 5) ?? '',
+    date_open: ramen?.date_open ?? '',
+    day_close: [...(ramen?.day_close ?? [])],
+  }
+}
+
+const form = reactive(initialForm())
+
+function fields(): Record<string, unknown> {
+  if (form.table === 'articles') {
+    if (!form.title.trim() || !form.content.trim()) throw new Error('タイトルと本文を入力してください。')
     return { title: form.title.trim(), content: form.content, published: form.published }
   }
   const common = {
-    name: form.name.trim(), address: form.address.trim(), url: form.url.trim() || null, image,
+    name: form.name.trim(), address: form.address.trim(), url: form.url.trim() || null,
   }
-  if (table === 'shops') {
-    return { ...common, latlon: form.latlon.trim(), parking: form.parking || null }
+  if (!common.name || !common.address) throw new Error('店名と住所を入力してください。')
+  if (form.table === 'shops') {
+    if (!form.latlon.trim()) throw new Error('緯度・経度を入力してください。')
+    return { ...common, latlon: form.latlon.trim(), parking: form.parking.trim() || null }
   }
+  if (!common.url || !form.type || !form.taste || !form.time_open || !form.time_close) {
+    throw new Error('URL、系統、味、営業時間を入力してください。')
+  }
+  if (!!form.time_open_2 !== !!form.time_close_2) throw new Error('2枠目の開店・閉店時刻を入力してください。')
   return {
     ...common, type: form.type, taste: form.taste, day_close: form.day_close,
     time_open: form.time_open, time_close: form.time_close,
@@ -51,22 +69,46 @@ function fields(image: string | null): Record<string, unknown> {
   }
 }
 
+function onFileChange(event: Event) {
+  const input = event.target as HTMLInputElement
+  const selected = input.files?.[0]
+  if (selected && !isValidImageFile(selected)) {
+    file.value = undefined
+    input.value = ''
+    error.value = imageError
+    return
+  }
+  error.value = ''
+  file.value = selected
+  if (selected) clearImage.value = false
+}
+
 async function save() {
   if (busy.value) return
   busy.value = true
   error.value = ''
   try {
-    const image = file.value ? await uploadImage($supabase, file.value, table) : clearImage.value ? null : oldImage
+    const values = fields()
+    let image = clearImage.value ? null : oldImage
+    if (imageSettings) {
+      if (file.value) image = await uploadImage($supabase, file.value, imageSettings)
+      values.image = image
+    }
     const query = $supabase.from(table)
     const result = record
-      ? await query.update(fields(image)).eq('id', record.id).select().single()
-      : await query.insert(fields(image)).select().single()
+      ? await query.update(values).eq('id', record.data.id).select().single()
+      : await query.insert(values).select().single()
     if (result.error) {
-      if (image && image !== oldImage && result.error.code) await removeImage($supabase, image)
-      error.value = result.error.code === '23505' ? '同じ店名が登録されています。' : '保存できませんでした。入力内容を確認してください。'
+      error.value = result.error.code === '23505' && duplicateMessage
+        ? duplicateMessage : '保存できませんでした。入力内容を確認してください。'
+      if (image && image !== oldImage && result.error.code && !await removeImage($supabase, image)) {
+        error.value += ` 新しい画像を削除できませんでした。Storage を確認してください。 ${image}`
+      }
       return
     }
-    if (oldImage && oldImage !== image) await removeImage($supabase, oldImage)
+    if (oldImage && oldImage !== image && !await removeImage($supabase, oldImage)) {
+      notice.value = `保存しましたが、旧画像を削除できませんでした。Storage を確認してください。 ${oldImage}`
+    }
     await navigateTo(`/admin/${section}`)
   } catch (failure) {
     error.value = failure instanceof Error ? failure.message : '保存できませんでした。'
@@ -80,7 +122,7 @@ async function save() {
   <form class="mx-auto max-w-xl rounded bg-white p-6" @submit.prevent="save">
     <h1 class="mb-5 text-xl font-bold">{{ title }}の{{ record ? '編集' : '登録' }}</h1>
     <fieldset :disabled="busy" class="grid gap-4">
-      <template v-if="table === 'articles'">
+      <template v-if="form.table === 'articles'">
         <label>タイトル<input v-model="form.title" class="w-full" required maxlength="255"></label>
         <label>本文<textarea v-model="form.content" class="w-full" rows="15" required /></label>
         <label><input v-model="form.published" type="checkbox"> 公開する</label>
@@ -88,8 +130,8 @@ async function save() {
       <template v-else>
         <label>店名<input v-model="form.name" class="w-full" required maxlength="255"></label>
         <label>住所<input v-model="form.address" class="w-full" required></label>
-        <label>URL<input v-model="form.url" class="w-full" type="url" pattern="https?://.+" :required="table === 'ramens'"></label>
-        <template v-if="table === 'shops'">
+        <label>URL<input v-model="form.url" class="w-full" type="url" pattern="https?://.+" :required="form.table === 'ramens'"></label>
+        <template v-if="form.table === 'shops'">
           <label>緯度・経度<input v-model="form.latlon" class="w-full" placeholder="34.7153, 137.7636" required></label>
           <label>駐車場<input v-model="form.parking" class="w-full"></label>
         </template>
@@ -122,7 +164,7 @@ async function save() {
         <label v-if="oldImage && !file"><input v-model="clearImage" type="checkbox"> 登録済み画像を削除</label>
         <label>画像（JPEG・PNG・WebP、5MB以内）
           <input class="w-full" type="file" accept="image/jpeg,image/png,image/webp"
-            @change="file = ($event.target as HTMLInputElement).files?.[0]">
+            @change="onFileChange">
         </label>
       </template>
       <p v-if="error" class="text-red-700" role="alert">{{ error }}</p>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const id = useRoute().query.id
-if (typeof id !== 'string' || !/^\d+$/.test(id)) throw createError({ statusCode: 404 })
+const id = requireRecordId(useRoute().query.id)
 await navigateTo(`/detail/ramen-${id}.html`, { redirectCode: 301 })
 </script>
 

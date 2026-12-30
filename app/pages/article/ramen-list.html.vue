@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({ title: 'ラーメンコラム | ラーメンイキタイ' })
 const { data, error } = await useFetch('/api/articles')
-if (error.value) throw createError(error.value)
+if (error.value) throw createError({ ...error.value, fatal: true })
 </script>
 
 <template>

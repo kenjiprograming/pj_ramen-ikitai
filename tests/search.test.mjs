@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { matches, recentCutoff } from '../shared/utils/search.ts'
+import { matches } from '../shared/utils/search.ts'
+import { japanDate, japanTime, recentCutoff } from '../shared/utils/japanTime.ts'
 
 const ramen = {
   name: '浜松麺屋', address: '浜松市中央区', type: '濃厚太麺', taste: '味噌',
@@ -11,7 +12,11 @@ test('複数語は項目を横断して AND 検索し、こってりを濃厚に
   assert.ok(matches(ramen, { all: '中央区　こってり 味噌' }))
   assert.ok(!matches(ramen, { all: '中央区 塩' }))
   assert.ok(matches(ramen, { taste: '味噌', type: '太麺' }))
-  assert.ok(!matches(ramen, { name: '浜松', taste: '塩' }))
+  assert.ok(!matches(ramen, { taste: '塩' }))
+})
+
+test('未許可キーを拒否する', () => {
+  assert.ok(!matches(ramen, { name: '浜松', taste: '味噌' }))
 })
 
 test('営業の開始・終了時刻を含み、休憩中と閉店後を除外する', () => {
@@ -31,6 +36,9 @@ test('午前5時は前日の営業に含め、未設定の2枠目を無視する
 })
 
 test('日本時間で日付が変わった時点で新着の境界日を更新する', () => {
+  const midnight = new Date('2026-12-29T15:00:00Z')
+  assert.equal(japanTime(midnight), '00:00')
+  assert.equal(japanDate(midnight), '2026-12-30')
   assert.equal(recentCutoff(new Date('2026-12-29T14:59:59Z')), '2025-12-29')
   assert.equal(recentCutoff(new Date('2026-12-29T15:00:00Z')), '2025-12-30')
 })
