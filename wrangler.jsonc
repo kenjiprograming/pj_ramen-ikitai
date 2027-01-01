@@ -16,12 +16,14 @@
   },
   "vars": {
     "STAGE": "prd",
-    "NUXT_PUBLIC_PREVIEW_MODE": "false"
+    "NUXT_PUBLIC_PREVIEW_MODE": "false",
+    "NUXT_PUBLIC_GA_MEASUREMENT_ID": "G-KFWLJ5PBSQ"
   },
   "previews": {
     "vars": {
       "STAGE": "preview",
       "NUXT_PUBLIC_PREVIEW_MODE": "true",
+      "NUXT_PUBLIC_GA_MEASUREMENT_ID": "",
       "NUXT_PUBLIC_SUPABASE_URL": "",
       "NUXT_PUBLIC_SUPABASE_KEY": ""
     }

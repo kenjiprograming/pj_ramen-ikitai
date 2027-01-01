@@ -97,6 +97,7 @@ npx wrangler dev --local
 - **PR / 非本番ブランチ Preview**: `npx wrangler preview`（`wrangler.jsonc` の `previews` ブロックを使用）
 - **本番の環境変数・シークレット**: Cloudflare の `ramen-ikitai-prd` に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY`（Publishable key のみ）をシークレットとして設定します。シークレットは `wrangler deploy` で上書き・削除されず、`wrangler preview` にも引き継がれません。
 - **Preview の本番保護**: `wrangler.jsonc` の `previews.vars` で `NUXT_PUBLIC_PREVIEW_MODE=true` を設定し、Preview 環境では本番 Supabase へ一切接続せず、`/login` と `/admin` を無効化します。DB・Auth・Storage を伴う検証はローカル Supabase で行います。
+- **Google アナリティクス（GA4）**: 本番の `wrangler.jsonc`（`vars.NUXT_PUBLIC_GA_MEASUREMENT_ID`）で測定 ID を指定し、`www.ramen-ikitai.com` の公開画面でのみ `gtag.js` を読み込みます。ローカル開発・PR Preview・`workers.dev` および `/admin`・`/login` では計測タグを読み込まず送信も行いません。
 
 ## 旧サイトからの移行
 
