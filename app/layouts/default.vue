@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { POLICY_LINKS } from '~~/shared/utils/policy'
 import { isPreviewMode } from '~~/shared/utils/preview'
 
-const { policyLinks, previewMode } = useRuntimeConfig().public
+const { previewMode } = useRuntimeConfig().public
 const preview = computed(() => isPreviewMode(previewMode))
 </script>
 
@@ -17,8 +18,10 @@ const preview = computed(() => isPreviewMode(previewMode))
   </main>
   <footer class="space-y-4 bg-amber-900 py-10 text-center text-white">
     <p class="text-xl font-bold">ラーメンイキタイ in 浜松</p>
-    <p v-for="link in policyLinks" :key="link.href">
-      <a :href="link.href" target="_blank">{{ link.label }}</a>
-    </p>
+    <nav aria-label="サイト情報" class="space-y-4">
+      <p v-for="link in POLICY_LINKS" :key="link.to">
+        <NuxtLink :to="link.to" class="hover:underline">{{ link.label }}</NuxtLink>
+      </p>
+    </nav>
   </footer>
 </template>

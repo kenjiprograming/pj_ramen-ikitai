@@ -51,8 +51,8 @@ async function verifyApp(appBaseUrl, manifest) {
     '/article/ramen-list.html',
     `/article/ramen-${manifest.published_article_ids[0]}.html`,
     `/article/ramen-${manifest.published_article_ids[manifest.published_article_ids.length - 1]}.html`,
-    '/pdf/site-policy.pdf',
-    '/pdf/privacy-policy.pdf',
+    '/site-policy',
+    '/privacy-policy',
     '/favicon.ico',
   ]
   for (const path of expectOk) {

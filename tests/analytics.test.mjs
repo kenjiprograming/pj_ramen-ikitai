@@ -30,6 +30,8 @@ test('公開画面のみ計測対象とし /admin と /login は除外する', (
   assert.equal(isTrackablePath('/detail/ramen-1.html'), true)
   assert.equal(isTrackablePath('/article/ramen-list.html'), true)
   assert.equal(isTrackablePath('/article/ramen-1.html'), true)
+  assert.equal(isTrackablePath('/site-policy'), true)
+  assert.equal(isTrackablePath('/privacy-policy'), true)
   assert.equal(isTrackablePath('/administrator'), true)
   assert.equal(isTrackablePath('/login-help'), true)
 

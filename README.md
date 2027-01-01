@@ -108,11 +108,11 @@ npx wrangler dev --local
 - 記事は公開中の HTML と DB を照合し、公開する記事の `published` を true にします。商品・カテゴリ・キーワード・決済方法と中間テーブルも移行します。
 - ラーメンと店舗の画像を `ramen-images` にアップロードし、各行の `image` にバケット内のパスを保存します。新規登録時は `ramens/` または `shops/` 配下に一意のファイル名を作ります。
 - ConoHa からの移行では、スナップショットから [scripts/prepare-conoha.py](scripts/prepare-conoha.py) で `import.sql`・`manifest.json`・画像一式を生成し、[scripts/upload-conoha-images.mjs](scripts/upload-conoha-images.mjs) で画像投入後、DB に SQL を適用して [scripts/verify-conoha-migration.mjs](scripts/verify-conoha-migration.mjs) で照合します。生成物やバックアップは Git に含めず、移行後に削除します。
-- `public/pdf/site-policy.pdf`、`public/pdf/privacy-policy.pdf`、`public/favicon.ico` は Git で管理し、通常のビルドに含めます。PDF と favicon を更新する場合は、バックアップの `public` ディレクトリから取り込み、変更を確認してコミットします。
+- サイトポリシーと個人情報保護方針は Nuxt ページ（`/site-policy`、`/privacy-policy`）として管理し、旧 PDF URL（`/pdf/site-policy.pdf`、`/pdf/privacy-policy.pdf`）は 301 リダイレクトします。`public/favicon.ico` は Git で管理し、通常のビルドに含めます。favicon を更新する場合は、バックアップの `public` ディレクトリから取り込み、変更を確認してコミットします。
 
 ```sh
 npm run import:assets -- /path/to/backup/public
 npm run build
 ```
 
-Cloudflare Workers の本番環境に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY` を設定します。公開前に PDF リンク・favicon・画像・検索・記事・管理画面を確認してください。
+Cloudflare Workers の本番環境に `NUXT_PUBLIC_SUPABASE_URL` と `NUXT_PUBLIC_SUPABASE_KEY` を設定します。公開前にポリシーページ・favicon・画像・検索・記事・管理画面を確認してください。

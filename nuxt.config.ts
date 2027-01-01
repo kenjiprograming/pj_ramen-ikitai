@@ -1,11 +1,6 @@
 import { existsSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 
-const policyLinks = [
-  { href: '/pdf/site-policy.pdf', label: 'このサイトについて' },
-  { href: '/pdf/privacy-policy.pdf', label: '個人情報保護方針' },
-].filter(link => existsSync('public' + link.href))
-
 export default defineNuxtConfig({
   compatibilityDate: '2026-01-01',
   devtools: { enabled: false },
@@ -18,7 +13,6 @@ export default defineNuxtConfig({
       supabaseKey: '',
       previewMode: false,
       gaMeasurementId: '',
-      policyLinks,
     },
   },
   app: {
