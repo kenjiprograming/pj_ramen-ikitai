@@ -14,7 +14,7 @@ export function displayTime(time: string) {
   return time.slice(0, 5).replace(/^0/, '')
 }
 
-export function imageUrl(path: string) {
-  const { supabaseUrl } = useRuntimeConfig().public
+export function imageUrl(path: string, baseUrl?: string) {
+  const supabaseUrl = baseUrl ?? useRuntimeConfig().public.supabaseUrl
   return `${supabaseUrl.replace(/\/+$/, '')}/storage/v1/object/public/${imageBucket}/${path.split('/').map(encodeURIComponent).join('/')}`
 }
