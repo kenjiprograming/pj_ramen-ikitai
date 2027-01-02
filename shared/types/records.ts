@@ -12,6 +12,8 @@ export interface Ramen {
   time_close_2: string | null
   day_close: string[]
   date_open: string | null
+  hours_note: string | null
+  verified_at: string | null
 }
 
 export interface Article {

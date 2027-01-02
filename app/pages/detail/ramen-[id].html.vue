@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { buildGoogleMapsUrl } from '~~/shared/utils/maps'
 import {
+  formatVerifiedAt,
+  normalizeHoursNote,
+  normalizeVerifiedAt,
+} from '~~/shared/utils/ramenInfo'
+import {
   buildRamenDescription,
   buildRestaurantJsonLd,
   RAMEN_FALLBACK_IMAGE_PATH,
@@ -11,6 +16,9 @@ const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
 
 const googleMapsUrl = computed(() => (ramen.value ? buildGoogleMapsUrl(ramen.value) : null))
+const hoursNote = computed(() => normalizeHoursNote(ramen.value?.hours_note))
+const verifiedAt = computed(() => normalizeVerifiedAt(ramen.value?.verified_at))
+const formattedVerifiedAt = computed(() => formatVerifiedAt(ramen.value?.verified_at))
 const breadcrumbs = computed(() => [
   { label: 'トップ', to: '/ramen' },
   { label: '店舗検索', to: '/ramen/search' },
@@ -158,6 +166,27 @@ usePageSeo(() => {
               </dd>
             </div>
 
+            <div v-if="hoursNote" class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="flex items-center gap-2 font-medium text-editorial-muted">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  class="h-4 w-4 shrink-0 text-editorial-brown-light"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <span>営業補足</span>
+              </dt>
+              <dd class="whitespace-pre-line break-words leading-relaxed text-editorial-body">
+                {{ hoursNote }}
+              </dd>
+            </div>
+
             <div v-if="ramen.url" class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
               <dt class="flex items-center gap-2 font-medium text-editorial-muted">
                 <svg
@@ -185,9 +214,14 @@ usePageSeo(() => {
           </dl>
         </section>
 
-        <p class="mt-8 border-l-2 border-editorial-brown-light bg-editorial-cream px-4 py-3 text-xs leading-relaxed text-editorial-muted">
-          ※ 営業時間や定休日は変更になる場合があります。ご来店の際は各店舗の最新情報をご確認ください。
-        </p>
+        <div class="mt-8 space-y-1.5 border-l-2 border-editorial-brown-light bg-editorial-cream px-4 py-3 text-xs leading-relaxed text-editorial-muted">
+          <p v-if="verifiedAt && formattedVerifiedAt" class="font-medium tabular-nums text-editorial-body">
+            最終確認日：<time :datetime="verifiedAt">{{ formattedVerifiedAt }}</time>
+          </p>
+          <p>
+            ※営業時間・定休日は変更される場合があります。訪問前に公式情報等をご確認ください。
+          </p>
+        </div>
 
         <footer class="mt-8 flex flex-wrap gap-3 border-t border-editorial-border pt-6">
           <NuxtLink to="/ramen/search" class="action-secondary">

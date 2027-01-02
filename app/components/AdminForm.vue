@@ -5,6 +5,7 @@ import {
   isAllowedArticleHref,
   sanitizeArticleHtml,
 } from '~~/shared/utils/articleSanitize'
+import { normalizeHoursNote, normalizeVerifiedAt } from '~~/shared/utils/ramenInfo'
 
 const props = defineProps<{ section: Section, record?: AdminRecord }>()
 const sectionSlug = useRoute().params.section
@@ -44,6 +45,8 @@ function initialForm() {
     time_close_2: ramen?.time_close_2?.slice(0, 5) ?? '',
     date_open: ramen?.date_open ?? '',
     day_close: [...(ramen?.day_close ?? [])],
+    hours_note: ramen?.hours_note ?? '',
+    verified_at: ramen?.verified_at ?? '',
   }
 }
 
@@ -81,11 +84,18 @@ function fields(): Record<string, unknown> {
     throw new Error('URL、系統、味、営業時間を入力してください。')
   }
   if (!!form.time_open_2 !== !!form.time_close_2) throw new Error('2枠目の開店・閉店時刻を入力してください。')
+  const rawVerifiedAt = form.verified_at.trim()
+  const verifiedAt = rawVerifiedAt ? normalizeVerifiedAt(rawVerifiedAt) : null
+  if (rawVerifiedAt && !verifiedAt) {
+    throw new Error('最終確認日は YYYY-MM-DD 形式で入力してください。')
+  }
   return {
     ...common, type: form.type, taste: form.taste, day_close: form.day_close,
     time_open: form.time_open, time_close: form.time_close,
     time_open_2: form.time_open_2 || null, time_close_2: form.time_close_2 || null,
     date_open: form.date_open || null,
+    hours_note: normalizeHoursNote(form.hours_note),
+    verified_at: verifiedAt,
   }
 }
 
@@ -255,12 +265,23 @@ async function save() {
             <label>開店（2枠目）<input v-model="form.time_open_2" class="w-full" type="time" :required="!!form.time_close_2"></label>
             <label>閉店（2枠目）<input v-model="form.time_close_2" class="w-full" type="time" :required="!!form.time_open_2"></label>
           </div>
-          <label>開店日<input v-model="form.date_open" class="w-full" type="date"></label>
           <div class="flex flex-wrap gap-3">
             定休日
             <label v-for="day in weekdays" :key="day">
               <input v-model="form.day_close" type="checkbox" :value="day"> {{ day }}
             </label>
+          </div>
+          <label>営業時間・定休日の補足
+            <input
+              v-model="form.hours_note"
+              class="w-full"
+              type="text"
+              placeholder="例：第2・4木曜定休、土日祝は11:00〜15:00"
+            >
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label>開店日<input v-model="form.date_open" class="w-full" type="date"></label>
+            <label>最終確認日<input v-model="form.verified_at" class="w-full" type="date"></label>
           </div>
         </template>
         <img v-if="oldImage" :src="imageUrl(oldImage)" alt="登録済み画像" class="max-w-48">

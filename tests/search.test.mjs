@@ -26,7 +26,7 @@ import {
 const ramen = {
   name: '浜松麺屋', address: '浜松市中央区', type: '濃厚太麺', taste: '味噌',
   time_open: '11:00:00', time_close: '14:00:00', time_open_2: '18:00:00', time_close_2: '02:00:00',
-  day_close: [],
+  day_close: [], hours_note: null, verified_at: null,
 }
 
 function jst(isoLocal) {
