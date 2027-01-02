@@ -1,4 +1,13 @@
 <script setup lang="ts">
+import { SITE_NAME } from '~~/shared/utils/seo'
+
+usePageSeo({
+  title: SITE_NAME,
+  description: '浜松市のラーメン店をエリア・系統・味・営業時間から探せる検索サイト「ラーメンイキタイ」。最近オープンした店舗やラーメンコラムも掲載しています。',
+  path: '/ramen',
+  type: 'website',
+})
+
 const { data, error } = await useAsyncData('home', async () => {
   const [recents, articles] = await Promise.all([
     $fetch('/api/ramens', { query: { recent: 'true' } }),

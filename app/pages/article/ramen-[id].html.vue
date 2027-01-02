@@ -1,10 +1,22 @@
 <script setup lang="ts">
 import { japanDate } from '~~/shared/utils/japanTime'
+import { buildArticleDescription, buildArticleJsonLd } from '~~/shared/utils/seo'
 
 const id = requireRecordId(useRoute().params.id)
 const { data: article, error } = await useFetch(`/api/articles/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
-useHead({ title: `${article.value?.title} | ラーメンコラム` })
+
+usePageSeo(() => {
+  const current = article.value
+  if (!current) return null
+  return {
+    title: `${current.title} | ラーメンコラム`,
+    description: buildArticleDescription(current.content, current.title),
+    path: `/article/ramen-${current.id}.html`,
+    type: 'article',
+    jsonLd: buildArticleJsonLd(current),
+  }
+})
 </script>
 
 <template>

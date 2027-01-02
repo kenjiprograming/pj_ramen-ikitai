@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { POLICY_LAST_UPDATED, POLICY_LAST_UPDATED_ISO } from '~~/shared/utils/policy'
 
-useHead({
+usePageSeo({
   title: '個人情報保護方針 | ラーメンイキタイ',
-  meta: [
-    {
-      name: 'description',
-      content: '浜松市のラーメン店検索サイト「ラーメンイキタイ」の個人情報保護方針（プライバシーポリシー）および外部送信に関する公表事項です。',
-    },
-  ],
+  description: '浜松市のラーメン店検索サイト「ラーメンイキタイ」の個人情報保護方針（プライバシーポリシー）および外部送信に関する公表事項です。',
+  path: '/privacy-policy',
+  type: 'website',
 })
 </script>
 

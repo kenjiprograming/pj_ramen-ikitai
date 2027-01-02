@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { isPreviewMode } from '~~/shared/utils/preview'
 
-useHead({ title: '管理者ログイン | ラーメンイキタイ' })
+useNoIndexSeo('管理者ログイン | ラーメンイキタイ')
 const { $supabase } = useNuxtApp()
 const preview = computed(() => isPreviewMode(useRuntimeConfig().public.previewMode))
 const disabled = computed(() => preview.value || !$supabase)

@@ -1,8 +1,28 @@
 <script setup lang="ts">
+import {
+  buildRamenDescription,
+  buildRestaurantJsonLd,
+  RAMEN_FALLBACK_IMAGE_PATH,
+} from '~~/shared/utils/seo'
+
 const id = requireRecordId(useRoute().params.id)
 const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
-useHead({ title: `${ramen.value?.name} | ラーメンイキタイ` })
+
+usePageSeo(() => {
+  const current = ramen.value
+  if (!current) return null
+  const resolvedImage = current.image ? imageUrl(current.image) : null
+  return {
+    title: `${current.name} | ラーメンイキタイ`,
+    description: buildRamenDescription(current),
+    path: `/detail/ramen-${current.id}.html`,
+    type: 'website',
+    image: resolvedImage,
+    fallbackImagePath: RAMEN_FALLBACK_IMAGE_PATH,
+    jsonLd: buildRestaurantJsonLd(current, { imageUrl: resolvedImage }),
+  }
+})
 </script>
 
 <template>

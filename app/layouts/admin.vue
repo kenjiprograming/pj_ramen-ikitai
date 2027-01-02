@@ -1,4 +1,5 @@
 <script setup lang="ts">
+useNoIndexSeo('管理画面 | ラーメンイキタイ')
 const { $supabase } = useNuxtApp()
 
 async function logout() {
