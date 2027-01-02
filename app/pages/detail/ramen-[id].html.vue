@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { buildGoogleMapsUrl } from '~~/shared/utils/maps'
 import {
   buildRamenDescription,
   buildRestaurantJsonLd,
@@ -8,6 +9,8 @@ import {
 const id = requireRecordId(useRoute().params.id)
 const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
+
+const googleMapsUrl = computed(() => (ramen.value ? buildGoogleMapsUrl(ramen.value) : null))
 
 usePageSeo(() => {
   const current = ramen.value
@@ -31,7 +34,19 @@ usePageSeo(() => {
     <p class="my-3 text-orange-800">{{ ramen.type }}・{{ ramen.taste }}</p>
     <img :src="ramen.image ? imageUrl(ramen.image) : '/image/noimg.png'" :alt="ramen.image ? ramen.name : '画像なし'" class="w-full rounded">
     <dl class="mt-6 grid grid-cols-[auto_1fr] gap-4">
-      <dt>住所</dt><dd>{{ ramen.address }}</dd>
+      <dt>住所</dt>
+      <dd class="flex flex-col items-start gap-1">
+        <span v-if="ramen.address">{{ ramen.address }}</span>
+        <a
+          v-if="googleMapsUrl"
+          :href="googleMapsUrl"
+          class="text-sm font-medium text-orange-700 underline hover:text-orange-900"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google マップで開く
+        </a>
+      </dd>
       <dt>営業時間</dt>
       <dd>
         {{ displayTime(ramen.time_open) }} ～ {{ displayTime(ramen.time_close) }}

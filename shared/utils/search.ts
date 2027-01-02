@@ -1,9 +1,9 @@
 import type { Ramen } from '../types/records'
 import type { JapanWeekday } from './japanTime.ts'
 import { japanBusinessWeekday, japanTime, overnightCutoffMinutes } from './japanTime.ts'
+import { isValidSearchTime, parseSearchQuery } from './searchQuery.ts'
 
 const minutesPerDay = 24 * 60
-const timePattern = /^(?:[01]?\d|2[0-3]):[0-5]\d$/
 const weekdayTokenPattern = /^([日月火水木金土]+)(?:曜日?)?$/
 
 function minutes(time: string) {
@@ -13,7 +13,7 @@ function minutes(time: string) {
 }
 
 function isWithinBusinessHours(ramen: Ramen, rawTime: string) {
-  if (!timePattern.test(rawTime)) return false
+  if (!isValidSearchTime(rawTime)) return false
   const time = minutes(rawTime)
   const within = (open: string | null, close: string | null) =>
     !!open && !!close && minutes(open) <= time && time <= minutes(close)
@@ -58,19 +58,23 @@ export function isOpenNow(ramen: Ramen, now = new Date()) {
 }
 
 export function matches(ramen: Ramen, query: Record<string, unknown>, now = new Date()) {
-  if (typeof query.all === 'string') {
+  const parsed = parseSearchQuery(query)
+  if (!parsed.valid) return false
+
+  const { all, type, taste, time, open_now: openNow } = parsed.query
+
+  if (all) {
     const fields = [ramen.name, ramen.address, ramen.type, ramen.taste]
-    return query.all.trim().split(/\s+/).every(term =>
+    const allMatched = all.split(/\s+/).every(term =>
       fields.some(field => field.includes(term === 'こってり' ? '濃厚' : term)),
     )
+    if (!allMatched) return false
   }
-  if (query.open_now === 'true') {
-    return isOpenNow(ramen, now)
-  }
-  if (typeof query.time === 'string') {
-    return isWithinBusinessHours(ramen, query.time)
-  }
-  return Object.entries(query).every(([key, value]) =>
-    (key === 'type' || key === 'taste') && typeof value === 'string' && ramen[key].includes(value),
-  )
+
+  if (type && !ramen.type.includes(type)) return false
+  if (taste && !ramen.taste.includes(taste)) return false
+  if (time && !isWithinBusinessHours(ramen, time)) return false
+  if (openNow === 'true' && !isOpenNow(ramen, now)) return false
+
+  return true
 }

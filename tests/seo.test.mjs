@@ -116,6 +116,28 @@ test('buildSearchSeo は検索条件をタイトル・説明文に反映しつ�
 
   const byTaste = buildSearchSeo({ taste: ['塩', '醤油'] })
   assert.equal(byTaste.title, '味：塩の検索結果 | ラーメンイキタイ')
+
+  const compound = buildSearchSeo({ all: '中央区', taste: '味噌', open_now: 'true' })
+  assert.equal(compound.title, '「中央区」・味：味噌・現在営業中の検索結果 | ラーメンイキタイ')
+  assert.match(compound.description, /「中央区」・味：味噌・現在営業中/)
+  assert.equal(compound.canonicalPath, '/ramen/search')
+  assert.equal(compound.robots, SEARCH_ROBOTS)
+
+  const compoundWithTime = buildSearchSeo({
+    all: '駅前',
+    type: '濃厚太麺',
+    taste: '豚骨',
+    time: '19:00',
+    open_now: 'true',
+  })
+  assert.equal(
+    compoundWithTime.title,
+    '「駅前」・系統：濃厚太麺・味：豚骨・営業時間：19:00・現在営業中の検索結果 | ラーメンイキタイ',
+  )
+  assert.match(compoundWithTime.description, /「駅前」・系統：濃厚太麺・味：豚骨・営業時間：19:00・現在営業中/)
+
+  const ignoresEmptyAndFalse = buildSearchSeo({ all: '   ', type: '', taste: '塩', time: '', open_now: 'false' })
+  assert.equal(ignoresEmptyAndFalse.title, '味：塩の検索結果 | ラーメンイキタイ')
 })
 
 test('buildRestaurantJsonLd は Restaurant 構造化データを生成し、画像未設定時は noimg.png を使用する', () => {
