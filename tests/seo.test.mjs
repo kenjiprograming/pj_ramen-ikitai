@@ -2,25 +2,29 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   buildArticleDescription,
-  buildArticleJsonLd,
   buildCanonicalUrl,
-  buildNoIndexHead,
-  buildPageHead,
   buildRamenDescription,
-  buildRestaurantJsonLd,
-  buildSearchSeo,
   DEFAULT_OG_IMAGE_URL,
-  NOINDEX_ROBOTS,
   RAMEN_FALLBACK_IMAGE_PATH,
   RAMEN_FALLBACK_IMAGE_URL,
   resolveAbsoluteUrl,
-  SEARCH_ROBOTS,
-  serializeJsonLd,
   SITE_NAME,
   SITE_ORIGIN,
   stripHtmlToText,
   truncateText,
-} from '../shared/utils/seo.ts'
+} from '../shared/utils/seo/format.ts'
+import {
+  buildNoIndexHead,
+  buildPageHead,
+  buildSearchSeo,
+  NOINDEX_ROBOTS,
+  SEARCH_ROBOTS,
+} from '../shared/utils/seo/head.ts'
+import {
+  buildArticleJsonLd,
+  buildRestaurantJsonLd,
+  serializeJsonLd,
+} from '../shared/utils/seo/jsonLd.ts'
 
 const sampleRamen = {
   id: 42,
