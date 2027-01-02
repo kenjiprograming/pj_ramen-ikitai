@@ -18,7 +18,7 @@ useHead({ title: `${ramen.value?.name} | ラーメンイキタイ` })
         <div v-if="ramen.time_open_2 && ramen.time_close_2">{{ displayTime(ramen.time_open_2) }} ～ {{ displayTime(ramen.time_close_2) }}</div>
       </dd>
       <dt>休業日</dt><dd>{{ ramen.day_close.join('・') || 'なし' }}</dd>
-      <dt>URL</dt><dd><a :href="ramen.url" class="break-all underline" target="_blank">{{ ramen.url }}</a></dd>
+      <dt>URL</dt><dd><a :href="ramen.url" class="break-all underline" target="_blank" rel="noopener noreferrer">{{ ramen.url }}</a></dd>
     </dl>
   </article>
 </template>
