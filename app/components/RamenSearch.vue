@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { japanTime } from '~~/shared/utils/japanTime'
-
 const props = defineProps<{ expanded?: boolean }>()
 const route = useRoute()
 const general = ref(String(route.query.all ?? ''))
@@ -12,6 +10,14 @@ const filters = [
 ]
 
 function search(query: Record<string, string>) {
+  if (
+    route.path === '/ramen/search'
+    && query.open_now === 'true'
+    && route.query.open_now === 'true'
+    && Object.keys(route.query).length === 1
+  ) {
+    return refreshNuxtData()
+  }
   return navigateTo({ path: '/ramen/search', query })
 }
 </script>
@@ -42,6 +48,6 @@ function search(query: Record<string, string>) {
       </select>
       <button class="action">検索</button>
     </form>
-    <button class="action w-full" @click="search({ time: japanTime() })">現在営業中のお店一覧 →</button>
+    <button class="action w-full" @click="search({ open_now: 'true' })">現在営業中のお店一覧 →</button>
   </details>
 </template>
