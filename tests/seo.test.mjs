@@ -40,6 +40,8 @@ const sampleRamen = {
   time_close_2: '21:00:00',
   day_close: ['水'],
   date_open: '2026-04-01',
+  hours_note: null,
+  verified_at: null,
 }
 
 test('buildCanonicalUrl は本番正規オリジンを基準にパスを正規化しクエリ・フラグメントを除去する', () => {
