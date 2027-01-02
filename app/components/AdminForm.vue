@@ -2,7 +2,6 @@
 import type { AdminRecord, Section } from '~/utils/admin'
 
 const props = defineProps<{ section: Section, record?: AdminRecord }>()
-const supabase = requireSupabase()
 const sectionSlug = useRoute().params.section
 const { table, title, image: imageSettings, duplicateMessage } = props.section
 const record = props.record
@@ -89,6 +88,7 @@ async function save() {
   error.value = ''
   try {
     const values = fields()
+    const supabase = await requireSupabase()
     let image = clearImage.value ? null : oldImage
     if (imageSettings) {
       if (file.value) image = await uploadImage(supabase, file.value, imageSettings)
@@ -111,6 +111,7 @@ async function save() {
     }
     await navigateTo(`/admin/${sectionSlug}`)
   } catch (failure) {
+    if (isNuxtError(failure) && failure.fatal) throw failure
     error.value = failure instanceof Error ? failure.message : '保存できませんでした。'
   } finally {
     busy.value = false

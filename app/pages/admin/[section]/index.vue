@@ -2,7 +2,7 @@
 import type { AdminRecord } from '~/utils/admin'
 
 definePageMeta({ layout: 'admin', middleware: 'admin', key: route => route.path })
-const supabase = requireSupabase()
+const supabase = await requireSupabase()
 const { table, title, detail } = useSection()
 const path = useRoute().path.replace(/\/$/, '')
 const rows = ref<AdminRecord[]>([])

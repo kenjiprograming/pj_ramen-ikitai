@@ -1,25 +1,33 @@
 <script setup lang="ts">
 import { isPreviewMode } from '~~/shared/utils/preview'
+import { resolveSupabaseClientConfig } from '~~/shared/utils/supabaseClient'
 
 useNoIndexSeo('管理者ログイン | ラーメンイキタイ')
-const { $supabase } = useNuxtApp()
-const preview = computed(() => isPreviewMode(useRuntimeConfig().public.previewMode))
-const disabled = computed(() => preview.value || !$supabase)
+const config = useRuntimeConfig().public
+const preview = computed(() => isPreviewMode(config.previewMode))
+const hasSupabaseConfig = computed(() => Boolean(resolveSupabaseClientConfig({
+  supabaseUrl: config.supabaseUrl,
+  supabaseKey: config.supabaseKey,
+  previewMode: config.previewMode,
+})))
+const disabled = computed(() => preview.value || !hasSupabaseConfig.value)
 const email = ref('')
 const password = ref('')
 const failed = ref(false)
 const busy = ref(false)
 
 async function login() {
-  if (disabled.value || !$supabase) return
+  if (disabled.value) return
   busy.value = true
   failed.value = false
   try {
-    const { data, error } = await $supabase.auth.signInWithPassword({
+    const supabase = await getSupabaseClient()
+    if (!supabase) return
+    const { data, error } = await supabase.auth.signInWithPassword({
       email: email.value, password: password.value,
     })
     if (error || data.user?.app_metadata.ramen_admin !== true) {
-      if (data.session) await $supabase.auth.signOut({ scope: 'local' })
+      if (data.session) await supabase.auth.signOut({ scope: 'local' })
       failed.value = true
       return
     }
@@ -40,7 +48,7 @@ async function login() {
   </section>
   <form v-else class="mx-auto grid max-w-sm gap-4 rounded bg-white p-6" @submit.prevent="login">
     <h1 class="text-xl font-bold">管理者ログイン</h1>
-    <p v-if="!$supabase" role="alert" class="text-red-700">
+    <p v-if="!hasSupabaseConfig" role="alert" class="text-red-700">
       Supabase の接続設定が見つかりません。環境変数を確認してください。
     </p>
     <label>メールアドレス<input v-model="email" class="w-full" type="email" autocomplete="username" required :disabled="disabled"></label>
