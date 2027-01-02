@@ -1,12 +1,10 @@
 import sanitizeHtml from 'sanitize-html'
+import { createArticleSanitizeOptions } from '../../shared/utils/articleSanitize/policy.ts'
+
+const articleSanitizeOptions = createArticleSanitizeOptions()
 
 export function cleanArticle(html: string) {
-  return sanitizeHtml(html, {
-    allowedTags: ['p', 'br', 'h2', 'h3', 'strong', 'em', 'b', 'i', 'ul', 'ol', 'li', 'a', 'blockquote'],
-    allowedAttributes: { a: ['href'] },
-    allowedSchemes: ['http', 'https'],
-    allowProtocolRelative: false,
-  })
+  return sanitizeHtml(html, articleSanitizeOptions)
 }
 
 const excerptOptions = {
