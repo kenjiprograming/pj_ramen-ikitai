@@ -11,6 +11,7 @@ import {
   RAMEN_FALLBACK_IMAGE_PATH,
 } from '~~/shared/utils/seo'
 
+const { supabaseUrl } = useRuntimeConfig().public
 const id = requireRecordId(useRoute().params.id)
 const { data: ramen, error } = await useFetch(`/api/ramens/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode, fatal: true })
@@ -28,7 +29,7 @@ const breadcrumbs = computed(() => [
 usePageSeo(() => {
   const current = ramen.value
   if (!current) return null
-  const resolvedImage = current.image ? imageUrl(current.image) : null
+  const resolvedImage = current.image ? imageUrl(current.image, supabaseUrl) : null
   return {
     title: `${current.name} | ラーメンイキタイ`,
     description: buildRamenDescription(current),
@@ -48,7 +49,7 @@ usePageSeo(() => {
     <article class="surface-card overflow-hidden">
       <div class="aspect-[4/3] w-full overflow-hidden border-b border-editorial-border bg-editorial-cream">
         <img
-          :src="ramen.image ? imageUrl(ramen.image) : '/image/noimg.png'"
+          :src="ramen.image ? imageUrl(ramen.image, supabaseUrl) : '/image/noimg.png'"
           :alt="ramen.image ? ramen.name : '画像なし'"
           class="h-full w-full object-cover"
           fetchpriority="high"
