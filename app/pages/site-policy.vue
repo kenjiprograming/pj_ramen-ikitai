@@ -18,13 +18,13 @@ usePageSeo({
   <div class="mx-auto max-w-3xl">
     <SiteBreadcrumbs :items="breadcrumbs" />
 
-    <article class="surface-card policy-body space-y-8 p-6 sm:p-10">
-      <header class="space-y-3 border-b border-ramen-border pb-6">
-        <p class="text-xs font-semibold tracking-wider text-orange-800 uppercase">Site Policy</p>
-        <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+    <article class="surface-card policy-body space-y-8 p-6 sm:p-12">
+      <header class="space-y-3 border-b border-editorial-border pb-6">
+        <p class="section-eyebrow">Site Policy</p>
+        <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
           このサイトについて
         </h1>
-        <p class="text-sm text-stone-600 tabular-nums">
+        <p class="text-sm text-editorial-muted tabular-nums">
           最終改定日：<time :datetime="POLICY_LAST_UPDATED_ISO">{{ POLICY_LAST_UPDATED }}</time>
         </p>
         <p class="pt-1">
@@ -139,11 +139,11 @@ usePageSeo({
         </p>
       </section>
 
-      <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-ramen-border pt-6 text-sm text-stone-600">
-        <p class="font-medium text-stone-700">ラーメンイキタイ運営者</p>
+      <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-editorial-border pt-6 text-sm text-editorial-muted">
+        <p class="font-medium text-editorial-ink">ラーメンイキタイ運営者</p>
         <div class="flex flex-wrap items-center gap-3">
           <NuxtLink to="/privacy-policy" class="action-secondary">個人情報保護方針</NuxtLink>
-          <NuxtLink to="/ramen" class="action">トップへ戻る</NuxtLink>
+          <NuxtLink to="/ramen" class="action-pill">トップへ戻る</NuxtLink>
         </div>
       </footer>
     </article>

@@ -11,32 +11,32 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     <NuxtLink
       v-for="article in articles"
       :key="article.id"
       :to="`/article/ramen-${article.id}.html`"
-      class="surface-card group flex flex-col p-5 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[0_10px_24px_rgba(44,26,18,0.09)] motion-reduce:hover:translate-y-0"
+      class="surface-card group flex flex-col p-6 transition-colors duration-150 hover:border-editorial-border-strong"
     >
-      <div class="mb-3 flex items-center justify-between gap-2 text-xs">
-        <span class="badge-taste">コラム</span>
-        <time :datetime="article.updated_at" class="tabular-nums text-stone-500">
+      <div class="mb-3.5 flex items-center justify-between gap-2">
+        <span class="text-[11px] font-medium tracking-[0.14em] text-editorial-brown uppercase">Column</span>
+        <time :datetime="article.updated_at" class="text-xs tabular-nums text-editorial-muted">
           {{ japanDate(new Date(article.updated_at)) }}
         </time>
       </div>
 
       <component
         :is="headingLevel"
-        class="text-lg font-bold leading-snug tracking-tight text-stone-900 transition-colors group-hover:text-orange-800"
+        class="font-serif text-lg font-medium leading-snug tracking-[0.05em] text-editorial-ink transition-colors group-hover:text-editorial-brown"
       >
         {{ article.title }}
       </component>
 
-      <p class="mt-3 flex-1 break-words text-sm leading-relaxed text-stone-600">
+      <p class="mt-3 flex-1 break-words text-sm leading-7 text-editorial-muted">
         {{ article.excerpt }}
       </p>
 
-      <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-orange-800">
+      <span class="mt-5 inline-flex items-center gap-1.5 border-t border-editorial-border pt-4 text-xs font-medium tracking-[0.08em] text-editorial-ink transition-colors group-hover:text-editorial-brown">
         <span>記事を読む</span>
         <svg
           aria-hidden="true"

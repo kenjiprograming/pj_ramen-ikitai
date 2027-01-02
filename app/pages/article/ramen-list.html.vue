@@ -19,18 +19,18 @@ if (error.value) throw createError({ ...error.value, fatal: true })
   <div>
     <SiteBreadcrumbs :items="breadcrumbs" />
 
-    <header class="mb-7 space-y-2 border-b border-ramen-border pb-5">
-      <p class="text-xs font-semibold tracking-wider text-orange-800 uppercase">Column</p>
-      <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+    <header class="mb-8 space-y-2 border-b border-editorial-border pb-6">
+      <p class="section-eyebrow">Column</p>
+      <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
         ラーメンコラム
       </h1>
-      <p class="text-sm leading-relaxed text-stone-600 sm:text-base">
+      <p class="text-sm leading-7 text-editorial-muted sm:text-[15px]">
         浜松市のラーメン店やおすすめ情報、ラーメンの楽しみ方を紹介しています。
       </p>
     </header>
 
     <ArticleList v-if="data?.length" :articles="data" heading-level="h2" />
-    <div v-else class="surface-card p-8 text-center text-stone-600">
+    <div v-else class="surface-card p-10 text-center text-editorial-muted">
       <p class="font-medium">公開中の記事はありません。</p>
     </div>
   </div>

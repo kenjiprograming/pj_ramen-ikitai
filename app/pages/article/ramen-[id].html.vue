@@ -29,15 +29,15 @@ usePageSeo(() => {
   <div v-if="article" class="mx-auto max-w-3xl">
     <SiteBreadcrumbs :items="breadcrumbs" />
 
-    <article class="surface-card p-6 sm:p-10">
-      <header class="mb-8 space-y-3 border-b border-ramen-border pb-6">
-        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
-          <span class="badge-taste">ラーメンコラム</span>
-          <p class="text-stone-600 tabular-nums">
+    <article class="surface-card p-6 sm:p-12">
+      <header class="mb-9 space-y-3 border-b border-editorial-border pb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="section-eyebrow">Column</p>
+          <p class="text-xs text-editorial-muted tabular-nums sm:text-sm">
             更新日：<time :datetime="article.updated_at">{{ japanDate(new Date(article.updated_at)) }}</time>
           </p>
         </div>
-        <h1 class="text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl">
+        <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
           {{ article.title }}
         </h1>
       </header>
@@ -46,11 +46,11 @@ usePageSeo(() => {
       <!-- eslint-disable-next-line vue/no-v-html -->
       <div class="article-body" v-html="article.content" />
 
-      <footer class="mt-10 flex flex-wrap gap-3 border-t border-ramen-border pt-6">
+      <footer class="mt-12 flex flex-wrap gap-3 border-t border-editorial-border pt-6">
         <NuxtLink class="action-secondary" to="/article/ramen-list.html">
           ← コラム一覧へ戻る
         </NuxtLink>
-        <NuxtLink class="action" to="/ramen/search">
+        <NuxtLink class="action-pill" to="/ramen/search">
           ラーメン店を探す
         </NuxtLink>
       </footer>

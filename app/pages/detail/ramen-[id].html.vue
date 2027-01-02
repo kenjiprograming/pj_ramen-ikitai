@@ -38,7 +38,7 @@ usePageSeo(() => {
     <SiteBreadcrumbs :items="breadcrumbs" />
 
     <article class="surface-card overflow-hidden">
-      <div class="aspect-[4/3] w-full overflow-hidden bg-ramen-surface">
+      <div class="aspect-[4/3] w-full overflow-hidden border-b border-editorial-border bg-editorial-cream">
         <img
           :src="ramen.image ? imageUrl(ramen.image) : '/image/noimg.png'"
           :alt="ramen.image ? ramen.name : '画像なし'"
@@ -48,26 +48,27 @@ usePageSeo(() => {
         >
       </div>
 
-      <div class="p-6 sm:p-8">
-        <header class="space-y-3 border-b border-ramen-border pb-6">
+      <div class="p-6 sm:p-10">
+        <header class="space-y-3 border-b border-editorial-border pb-6">
+          <p class="section-eyebrow">Shop Detail</p>
           <div class="flex flex-wrap gap-2">
             <span class="badge-type">{{ ramen.type }}</span>
             <span class="badge-taste">{{ ramen.taste }}</span>
           </div>
-          <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
             {{ ramen.name }}
           </h1>
         </header>
 
         <section aria-label="店舗の基本情報" class="mt-6">
-          <dl class="divide-y divide-ramen-border text-sm sm:text-base">
+          <dl class="divide-y divide-editorial-border text-sm sm:text-base">
             <div class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt class="flex items-center gap-2 font-semibold text-stone-700">
+              <dt class="flex items-center gap-2 font-medium text-editorial-muted">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="currentColor"
-                  class="h-4 w-4 shrink-0 text-orange-700"
+                  class="h-4 w-4 shrink-0 text-editorial-brown-light"
                 >
                   <path
                     fill-rule="evenodd"
@@ -77,7 +78,7 @@ usePageSeo(() => {
                 </svg>
                 <span>住所</span>
               </dt>
-              <dd class="space-y-2.5 text-stone-900">
+              <dd class="space-y-3 text-editorial-ink">
                 <p v-if="ramen.address" class="break-words leading-relaxed">{{ ramen.address }}</p>
                 <a
                   v-if="googleMapsUrl"
@@ -104,12 +105,12 @@ usePageSeo(() => {
             </div>
 
             <div class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt class="flex items-center gap-2 font-semibold text-stone-700">
+              <dt class="flex items-center gap-2 font-medium text-editorial-muted">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="currentColor"
-                  class="h-4 w-4 shrink-0 text-orange-700"
+                  class="h-4 w-4 shrink-0 text-editorial-brown-light"
                 >
                   <path
                     fill-rule="evenodd"
@@ -119,7 +120,7 @@ usePageSeo(() => {
                 </svg>
                 <span>営業時間</span>
               </dt>
-              <dd class="space-y-1 tabular-nums text-stone-900">
+              <dd class="space-y-1 tabular-nums text-editorial-ink">
                 <p>{{ displayTime(ramen.time_open) }} ～ {{ displayTime(ramen.time_close) }}</p>
                 <p v-if="ramen.time_open_2 && ramen.time_close_2">
                   {{ displayTime(ramen.time_open_2) }} ～ {{ displayTime(ramen.time_close_2) }}
@@ -128,12 +129,12 @@ usePageSeo(() => {
             </div>
 
             <div class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt class="flex items-center gap-2 font-semibold text-stone-700">
+              <dt class="flex items-center gap-2 font-medium text-editorial-muted">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="currentColor"
-                  class="h-4 w-4 shrink-0 text-orange-700"
+                  class="h-4 w-4 shrink-0 text-editorial-brown-light"
                 >
                   <path
                     fill-rule="evenodd"
@@ -143,12 +144,12 @@ usePageSeo(() => {
                 </svg>
                 <span>休業日</span>
               </dt>
-              <dd class="text-stone-900">
+              <dd class="text-editorial-ink">
                 <span v-if="ramen.day_close.length" class="flex flex-wrap gap-1.5">
                   <span
                     v-for="day in ramen.day_close"
                     :key="day"
-                    class="inline-flex rounded-md border border-ramen-border bg-ramen-canvas px-2.5 py-0.5 text-sm font-medium text-stone-800"
+                    class="inline-flex border border-editorial-border bg-editorial-cream px-2.5 py-0.5 text-sm font-medium text-editorial-ink"
                   >
                     {{ day }}
                   </span>
@@ -158,12 +159,12 @@ usePageSeo(() => {
             </div>
 
             <div v-if="ramen.url" class="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt class="flex items-center gap-2 font-semibold text-stone-700">
+              <dt class="flex items-center gap-2 font-medium text-editorial-muted">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 20 20"
                   fill="currentColor"
-                  class="h-4 w-4 shrink-0 text-orange-700"
+                  class="h-4 w-4 shrink-0 text-editorial-brown-light"
                 >
                   <path d="M12.232 4.232a2.5 2.5 0 0 1 3.536 3.536l-1.225 1.224a.75.75 0 0 0 1.061 1.06l1.224-1.224a4 4 0 0 0-5.656-5.656l-3 3a4 4 0 0 0 .225 5.865.75.75 0 0 0 .977-1.138 2.5 2.5 0 0 1-.142-3.667l3-3Z" />
                   <path d="M11.603 7.963a.75.75 0 0 0-.977 1.138 2.5 2.5 0 0 1 .142 3.667l-3 3a2.5 2.5 0 0 1-3.536-3.536l1.225-1.224a.75.75 0 0 0-1.061-1.06l-1.224 1.224a4 4 0 1 0 5.656 5.656l3-3a4 4 0 0 0-.225-5.865Z" />
@@ -173,7 +174,7 @@ usePageSeo(() => {
               <dd class="min-w-0">
                 <a
                   :href="ramen.url"
-                  class="inline-flex items-center gap-1 break-all font-medium text-orange-800 underline decoration-orange-400 underline-offset-4 transition-colors hover:text-orange-950 hover:decoration-orange-700"
+                  class="inline-flex items-center gap-1 break-all font-medium text-editorial-brown underline decoration-editorial-brown-light underline-offset-4 transition-colors hover:text-editorial-brown-hover hover:decoration-editorial-brown-hover"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -184,15 +185,15 @@ usePageSeo(() => {
           </dl>
         </section>
 
-        <p class="mt-6 rounded-xl bg-ramen-surface px-4 py-3 text-xs leading-relaxed text-stone-600">
+        <p class="mt-8 border-l-2 border-editorial-brown-light bg-editorial-cream px-4 py-3 text-xs leading-relaxed text-editorial-muted">
           ※ 営業時間や定休日は変更になる場合があります。ご来店の際は各店舗の最新情報をご確認ください。
         </p>
 
-        <footer class="mt-6 flex flex-wrap gap-3 border-t border-ramen-border pt-6">
+        <footer class="mt-8 flex flex-wrap gap-3 border-t border-editorial-border pt-6">
           <NuxtLink to="/ramen/search" class="action-secondary">
             ← 店舗検索に戻る
           </NuxtLink>
-          <NuxtLink to="/ramen" class="action">
+          <NuxtLink to="/ramen" class="action-pill">
             トップへ戻る
           </NuxtLink>
         </footer>

@@ -10,12 +10,12 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <article class="surface-card group flex flex-col overflow-hidden transition duration-200 ease-out hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[0_10px_24px_rgba(44,26,18,0.09)] motion-reduce:hover:translate-y-0">
+  <article class="surface-card group flex flex-col overflow-hidden transition-colors duration-200 hover:border-editorial-border-strong">
     <NuxtLink
       :to="`/detail/ramen-${ramen.id}.html`"
       tabindex="-1"
       aria-hidden="true"
-      class="block aspect-[4/3] w-full overflow-hidden bg-ramen-surface"
+      class="block aspect-[4/3] w-full overflow-hidden border-b border-editorial-border bg-editorial-cream"
     >
       <img
         :src="ramen.image ? imageUrl(ramen.image) : '/image/noimg.png'"
@@ -26,29 +26,29 @@ withDefaults(defineProps<{
       >
     </NuxtLink>
 
-    <div class="flex flex-1 flex-col p-5">
-      <div class="mb-2.5 flex flex-wrap gap-1.5">
+    <div class="flex flex-1 flex-col p-5 sm:p-6">
+      <div class="mb-3 flex flex-wrap gap-1.5">
         <span class="badge-type">{{ ramen.type }}</span>
         <span class="badge-taste">{{ ramen.taste }}</span>
       </div>
 
-      <component :is="headingLevel" class="text-lg font-bold leading-snug tracking-tight text-stone-900">
+      <component :is="headingLevel" class="font-serif text-lg font-medium leading-snug tracking-[0.05em] text-editorial-ink sm:text-[19px]">
         <NuxtLink
           :to="`/detail/ramen-${ramen.id}.html`"
-          class="rounded-sm transition-colors hover:text-orange-800 hover:underline"
+          class="transition-colors hover:text-editorial-brown hover:underline hover:underline-offset-4"
         >
           {{ ramen.name }}
         </NuxtLink>
       </component>
 
-      <dl class="mt-3.5 space-y-2 text-sm text-stone-700">
-        <div class="flex items-start gap-2">
+      <dl class="mt-4 space-y-2 text-sm text-editorial-body">
+        <div class="flex items-start gap-2.5">
           <dt class="sr-only">住所</dt>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
             fill="currentColor"
-            class="mt-0.5 h-4 w-4 shrink-0 text-orange-700/80"
+            class="mt-0.5 h-4 w-4 shrink-0 text-editorial-brown-light"
           >
             <path
               fill-rule="evenodd"
@@ -59,13 +59,13 @@ withDefaults(defineProps<{
           <dd class="min-w-0 break-words leading-relaxed">{{ ramen.address }}</dd>
         </div>
 
-        <div class="flex items-start gap-2">
+        <div class="flex items-start gap-2.5">
           <dt class="sr-only">営業時間</dt>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
             fill="currentColor"
-            class="mt-0.5 h-4 w-4 shrink-0 text-orange-700/80"
+            class="mt-0.5 h-4 w-4 shrink-0 text-editorial-brown-light"
           >
             <path
               fill-rule="evenodd"
@@ -81,13 +81,13 @@ withDefaults(defineProps<{
           </dd>
         </div>
 
-        <div class="flex items-start gap-2">
+        <div class="flex items-start gap-2.5">
           <dt class="sr-only">休業日</dt>
           <svg
             aria-hidden="true"
             viewBox="0 0 20 20"
             fill="currentColor"
-            class="mt-0.5 h-4 w-4 shrink-0 text-orange-700/80"
+            class="mt-0.5 h-4 w-4 shrink-0 text-editorial-brown-light"
           >
             <path
               fill-rule="evenodd"
@@ -96,14 +96,14 @@ withDefaults(defineProps<{
             />
           </svg>
           <dd class="leading-relaxed">
-            <span class="text-stone-500">休業日：</span>{{ ramen.day_close.join('・') || 'なし' }}
+            <span class="text-editorial-muted">休業日：</span>{{ ramen.day_close.join('・') || 'なし' }}
           </dd>
         </div>
       </dl>
 
-      <div class="mt-auto pt-5">
+      <div class="mt-auto pt-6">
         <NuxtLink
-          class="action w-full"
+          class="action-secondary w-full hover:bg-editorial-charcoal hover:text-white"
           :to="`/detail/ramen-${ramen.id}.html`"
           :aria-label="`${ramen.name}の詳細を見る`"
         >

@@ -18,13 +18,13 @@ usePageSeo({
   <div class="mx-auto max-w-3xl">
     <SiteBreadcrumbs :items="breadcrumbs" />
 
-    <article class="surface-card policy-body space-y-8 p-6 sm:p-10">
-      <header class="space-y-3 border-b border-ramen-border pb-6">
-        <p class="text-xs font-semibold tracking-wider text-orange-800 uppercase">Privacy Policy</p>
-        <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+    <article class="surface-card policy-body space-y-8 p-6 sm:p-12">
+      <header class="space-y-3 border-b border-editorial-border pb-6">
+        <p class="section-eyebrow">Privacy Policy</p>
+        <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
           個人情報保護方針
         </h1>
-        <p class="text-sm text-stone-600 tabular-nums">
+        <p class="text-sm text-editorial-muted tabular-nums">
           最終改定日：<time :datetime="POLICY_LAST_UPDATED_ISO">{{ POLICY_LAST_UPDATED }}</time>
         </p>
         <p class="pt-1">
@@ -64,22 +64,22 @@ usePageSeo({
         <p>
           電気通信事業法の外部送信規律の趣旨および Google アナリティクス利用規約に基づき、外部送信に関する事項を以下のとおり公表します。
         </p>
-        <dl class="divide-y divide-ramen-border rounded-xl border border-ramen-border bg-ramen-surface/80 px-5 py-2 text-sm leading-7">
+        <dl class="divide-y divide-editorial-border border border-editorial-border bg-editorial-cream px-5 py-2 text-sm leading-7">
           <div class="py-3">
-            <dt class="font-bold text-stone-900">サービス名 / 送信先</dt>
-            <dd class="mt-0.5 text-stone-700">Google Analytics 4 / Google LLC（所在地：アメリカ合衆国）</dd>
+            <dt class="font-semibold text-editorial-ink">サービス名 / 送信先</dt>
+            <dd class="mt-0.5 text-editorial-body">Google Analytics 4 / Google LLC（所在地：アメリカ合衆国）</dd>
           </div>
           <div class="py-3">
-            <dt class="font-bold text-stone-900">送信される利用者情報の内容</dt>
-            <dd class="mt-0.5 text-stone-700">閲覧したページの URL・タイトル、リファラ、閲覧日時・滞在時間、画面遷移・イベント情報、利用環境（OS、ブラウザ、端末種別、画面解像度、言語設定）、Cookie 等により生成される識別子（Client ID 等）、おおまかな地域情報の推定に一時利用される通信情報（GA4 側で IP アドレス自体は保存されません）</dd>
+            <dt class="font-semibold text-editorial-ink">送信される利用者情報の内容</dt>
+            <dd class="mt-0.5 text-editorial-body">閲覧したページの URL・タイトル、リファラ、閲覧日時・滞在時間、画面遷移・イベント情報、利用環境（OS、ブラウザ、端末種別、画面解像度、言語設定）、Cookie 等により生成される識別子（Client ID 等）、おおまかな地域情報の推定に一時利用される通信情報（GA4 側で IP アドレス自体は保存されません）</dd>
           </div>
           <div class="py-3">
-            <dt class="font-bold text-stone-900">当運営者における利用目的</dt>
-            <dd class="mt-0.5 text-stone-700">本サービスのアクセス状況・利用傾向の把握およびコンテンツ・機能の改善のため</dd>
+            <dt class="font-semibold text-editorial-ink">当運営者における利用目的</dt>
+            <dd class="mt-0.5 text-editorial-body">本サービスのアクセス状況・利用傾向の把握およびコンテンツ・機能の改善のため</dd>
           </div>
           <div class="py-3">
-            <dt class="font-bold text-stone-900">送信先（Google LLC）における利用目的</dt>
-            <dd class="mt-0.5 text-stone-700">アクセス解析サービスの提供、および Google のプライバシーポリシー・規約に基づく同社のサービス提供・改善等のため</dd>
+            <dt class="font-semibold text-editorial-ink">送信先（Google LLC）における利用目的</dt>
+            <dd class="mt-0.5 text-editorial-body">アクセス解析サービスの提供、および Google のプライバシーポリシー・規約に基づく同社のサービス提供・改善等のため</dd>
           </div>
         </dl>
         <p>
@@ -166,11 +166,11 @@ usePageSeo({
         </p>
       </section>
 
-      <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-ramen-border pt-6 text-sm text-stone-600">
-        <p class="font-medium text-stone-700">ラーメンイキタイ運営者</p>
+      <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-editorial-border pt-6 text-sm text-editorial-muted">
+        <p class="font-medium text-editorial-ink">ラーメンイキタイ運営者</p>
         <div class="flex flex-wrap items-center gap-3">
           <NuxtLink to="/site-policy" class="action-secondary">このサイトについて</NuxtLink>
-          <NuxtLink to="/ramen" class="action">トップへ戻る</NuxtLink>
+          <NuxtLink to="/ramen" class="action-pill">トップへ戻る</NuxtLink>
         </div>
       </footer>
     </article>

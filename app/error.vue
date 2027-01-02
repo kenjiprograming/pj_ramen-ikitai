@@ -43,40 +43,32 @@ function handleNavigate(event: MouseEvent, path: string) {
     <div
       v-if="preview"
       role="status"
-      class="border-b border-amber-300 bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-950 sm:text-sm"
+      class="border-b border-editorial-gold-dark/40 bg-editorial-gold-soft px-4 py-2 text-center text-xs font-medium text-editorial-ink sm:text-sm"
     >
       Preview 環境（本番データベースには接続していません。管理画面・ログインは無効です）
     </div>
 
-    <header class="sticky top-0 z-40 border-b border-ramen-border bg-white/95 shadow-[0_1px_6px_rgba(44,26,18,0.05)] backdrop-blur-xs">
-      <div class="h-1 bg-gradient-to-r from-orange-700 via-amber-500 to-orange-700" aria-hidden="true" />
-      <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <header class="sticky top-0 z-40 border-b border-editorial-border bg-editorial-canvas/95 backdrop-blur-xs">
+      <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
         <a
           :href="ERROR_PAGE_HOME_PATH"
-          class="group inline-flex w-fit items-center gap-2.5 rounded-lg py-0.5 text-stone-900 transition-colors hover:text-orange-800"
+          class="inline-flex w-fit items-baseline gap-2.5 text-editorial-ink transition-colors hover:text-editorial-brown"
           @click="handleNavigate($event, ERROR_PAGE_HOME_PATH)"
         >
-          <span
-            aria-hidden="true"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-700 text-white shadow-xs transition-transform duration-150 group-hover:scale-105"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 11h16a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7Z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 18h8M9 7c0-1.2 1-1.6 1-2.8M12 7c0-1.2 1-1.6 1-2.8M15 7c0-1.2 1-1.6 1-2.8" />
-            </svg>
+          <span class="font-serif text-lg font-medium tracking-[0.1em] sm:text-xl">
+            ラーメンイキタイ
           </span>
-          <span class="flex flex-col leading-tight">
-            <span class="text-base font-bold tracking-tight sm:text-lg">ラーメンイキタイ</span>
-            <span class="text-[11px] font-medium text-orange-800">in 浜松</span>
+          <span class="text-[11px] font-medium tracking-[0.14em] text-editorial-brown">
+            in 浜松
           </span>
         </a>
 
-        <nav aria-label="主要ナビゲーション" class="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2">
+        <nav aria-label="主要ナビゲーション" class="grid grid-cols-3 border-t border-editorial-border pt-2 sm:flex sm:items-center sm:gap-7 sm:border-t-0 sm:pt-0">
           <a
             v-for="link in navLinks"
             :key="link.to"
             :href="link.to"
-            class="inline-flex items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-semibold text-stone-700 transition-colors hover:bg-orange-50 hover:text-orange-800"
+            class="inline-flex items-center justify-center border-b-2 border-transparent px-2 py-1.5 text-center text-sm tracking-[0.08em] text-editorial-muted transition-colors hover:border-editorial-border-strong hover:text-editorial-ink"
             @click="handleNavigate($event, link.to)"
           >
             {{ link.label }}
@@ -86,30 +78,22 @@ function handleNavigate(event: MouseEvent, path: string) {
     </header>
 
     <main id="main-content" class="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-12 sm:px-6">
-      <section class="surface-card mx-auto w-full max-w-xl space-y-6 p-7 text-center sm:p-10">
-        <div
-          aria-hidden="true"
-          class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-orange-800"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-7 w-7">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-          </svg>
-        </div>
-        <div class="space-y-2">
-          <p class="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-bold tracking-wider text-orange-900">
-            ERROR {{ content.statusCode }}
+      <section class="surface-card mx-auto w-full max-w-xl space-y-6 p-8 text-center sm:p-12">
+        <div class="space-y-3 border-b border-editorial-border pb-6">
+          <p class="text-[11px] font-medium tracking-[0.16em] text-editorial-danger uppercase tabular-nums">
+            Error {{ content.statusCode }}
           </p>
-          <h1 class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          <h1 class="font-serif text-2xl font-medium leading-snug tracking-[0.06em] text-editorial-ink sm:text-3xl">
             {{ content.heading }}
           </h1>
         </div>
-        <p class="text-[15px] leading-7 text-stone-600 sm:text-base">
+        <p class="text-[15px] leading-8 text-editorial-muted sm:text-base">
           {{ content.description }}
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             :href="ERROR_PAGE_HOME_PATH"
-            class="action"
+            class="action-pill"
             @click="handleNavigate($event, ERROR_PAGE_HOME_PATH)"
           >
             トップへ戻る
@@ -125,29 +109,31 @@ function handleNavigate(event: MouseEvent, path: string) {
       </section>
     </main>
 
-    <footer class="mt-12 border-t border-orange-950/30 bg-ramen-bark text-stone-200">
-      <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
-        <div class="grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <footer class="mt-16 border-t border-editorial-footer-deep bg-editorial-footer text-[#E5E1DA]">
+      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
+        <div class="grid gap-10 sm:grid-cols-[1.5fr_1fr_1fr]">
           <div class="space-y-3">
             <a
               :href="ERROR_PAGE_HOME_PATH"
-              class="focus-on-dark inline-flex items-center gap-2 rounded-md text-lg font-bold tracking-tight text-white hover:text-orange-200"
+              class="focus-on-dark inline-flex items-baseline gap-2 font-serif text-lg font-medium tracking-[0.1em] text-white transition-colors hover:text-editorial-gold"
               @click="handleNavigate($event, ERROR_PAGE_HOME_PATH)"
             >
               ラーメンイキタイ in 浜松
             </a>
-            <p class="max-w-sm text-sm leading-relaxed text-stone-300">
-              浜松市のラーメン店をエリア・系統・味・営業時間から探せるローカル検索サイトです。
+            <p class="max-w-sm text-sm leading-7 text-[#D6D1C9]">
+              浜松市のラーメン店をエリア・系統・味・営業時間から探せるローカル検索ガイドです。
             </p>
           </div>
 
-          <nav aria-label="フッターナビゲーション" class="space-y-2.5">
-            <p class="text-xs font-semibold tracking-wider text-orange-200 uppercase">コンテンツ</p>
-            <ul class="space-y-2 text-sm">
+          <nav aria-label="フッターナビゲーション" class="space-y-3">
+            <p class="text-[11px] font-medium tracking-[0.14em] text-editorial-gold uppercase">
+              Contents
+            </p>
+            <ul class="space-y-2.5 text-sm">
               <li v-for="link in navLinks" :key="link.to">
                 <a
                   :href="link.to"
-                  class="focus-on-dark rounded-sm text-stone-200 transition-colors hover:text-white hover:underline"
+                  class="focus-on-dark text-[#E5E1DA] transition-colors hover:text-white hover:underline hover:underline-offset-4"
                   @click="handleNavigate($event, link.to)"
                 >
                   {{ link.label }}
@@ -156,13 +142,15 @@ function handleNavigate(event: MouseEvent, path: string) {
             </ul>
           </nav>
 
-          <nav aria-label="サイト情報" class="space-y-2.5">
-            <p class="text-xs font-semibold tracking-wider text-orange-200 uppercase">サイト情報</p>
-            <ul class="space-y-2 text-sm">
+          <nav aria-label="サイト情報" class="space-y-3">
+            <p class="text-[11px] font-medium tracking-[0.14em] text-editorial-gold uppercase">
+              Information
+            </p>
+            <ul class="space-y-2.5 text-sm">
               <li v-for="link in POLICY_LINKS" :key="link.to">
                 <a
                   :href="link.to"
-                  class="focus-on-dark rounded-sm text-stone-200 transition-colors hover:text-white hover:underline"
+                  class="focus-on-dark text-[#E5E1DA] transition-colors hover:text-white hover:underline hover:underline-offset-4"
                   @click="handleNavigate($event, link.to)"
                 >
                   {{ link.label }}
@@ -172,7 +160,7 @@ function handleNavigate(event: MouseEvent, path: string) {
           </nav>
         </div>
 
-        <div class="mt-8 border-t border-white/10 pt-6 text-xs text-stone-400">
+        <div class="mt-10 border-t border-white/15 pt-6 text-xs tracking-[0.06em] text-[#BDB7AE]">
           <p>&copy; ラーメンイキタイ in 浜松</p>
         </div>
       </div>
