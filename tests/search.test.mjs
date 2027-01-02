@@ -2,6 +2,20 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { isClosedOnWeekday, isOpenNow, matches, parseClosedWeekdays } from '../shared/utils/search.ts'
 import {
+  areSearchQueriesEqual,
+  buildSearchConditions,
+  hasSearchKeywordToken,
+  normalizeSearchQuery,
+  parseSearchQuery,
+  removeSearchCondition,
+  setSearchKeyword,
+  setSearchTime,
+  toggleOpenNow,
+  toggleSearchFilter,
+  toggleSearchKeywordToken,
+} from '../shared/utils/searchQuery.ts'
+import { buildGoogleMapsUrl } from '../shared/utils/maps.ts'
+import {
   japanBusinessWeekday,
   japanDate,
   japanTime,
@@ -166,4 +180,137 @@ test('多様な day_close 表記を正しく解釈し、不定休や第N曜日�
   assert.ok(!matches({ ...ramen, day_close: ['月曜日'] }, { open_now: 'true' }, jst('2026-12-28T12:00:00')))
   assert.ok(!matches({ ...ramen, day_close: ['水・木'] }, { open_now: 'true' }, jst('2026-12-30T12:00:00')))
   assert.ok(!matches({ ...ramen, day_close: ['水・木'] }, { open_now: 'true' }, jst('2026-12-31T12:00:00')))
+})
+
+test('複合条件（all・type・taste・time・open_now）を AND 結合で評価する', () => {
+  const closedTue = { ...ramen, day_close: ['火'] }
+  const monLunch = jst('2026-12-28T12:00:00')
+  const tueLunch = jst('2026-12-29T12:00:00')
+  const monDinner = jst('2026-12-28T19:00:00')
+
+  assert.ok(matches(closedTue, { all: '中央区 こってり', type: '濃厚太麺', taste: '味噌', time: '12:00' }, monLunch))
+  assert.ok(!matches(closedTue, { all: '中央区', type: '濃厚太麺', taste: '塩', time: '12:00' }, monLunch))
+  assert.ok(!matches(closedTue, { all: '浜名区', type: '濃厚太麺', taste: '味噌', time: '12:00' }, monLunch))
+  assert.ok(!matches(closedTue, { all: '中央区', type: '細麺', taste: '味噌', time: '12:00' }, monLunch))
+  assert.ok(!matches(closedTue, { all: '中央区', type: '濃厚太麺', taste: '味噌', time: '15:00' }, monLunch))
+
+  // open_now と他条件の併用
+  assert.ok(matches(closedTue, { all: '中央区', taste: '味噌', open_now: 'true' }, monLunch))
+  assert.ok(!matches(closedTue, { all: '中央区', taste: '味噌', open_now: 'true' }, tueLunch))
+  assert.ok(!matches(closedTue, { all: '中央区', taste: '塩', open_now: 'true' }, monLunch))
+
+  // open_now=true と time を同時指定した場合は双方を AND 評価する
+  assert.ok(matches(closedTue, { open_now: 'true', time: '12:00' }, monDinner))
+  assert.ok(!matches(closedTue, { open_now: 'true', time: '15:00' }, monDinner))
+  assert.ok(!matches(closedTue, { open_now: 'true', time: '12:00' }, tueLunch))
+})
+
+test('複合条件でも未許可キー・不正値・配列を拒否し、許可キーの空値は未指定として扱う', () => {
+  const monLunch = jst('2026-12-28T12:00:00')
+
+  // 未許可キーは all や open_now と併用しても拒否
+  assert.ok(!matches(ramen, { all: '浜松', name: '浜松' }, monLunch))
+  assert.ok(!matches(ramen, { open_now: 'true', unknown: '1' }, monLunch))
+  assert.ok(!matches(ramen, { time: '12:00', recent: 'false' }, monLunch))
+  assert.ok(!matches(ramen, { name: '' }, monLunch))
+
+  // 不正な値・配列は拒否
+  assert.ok(!matches(ramen, { all: '浜松', open_now: 'false' }, monLunch))
+  assert.ok(!matches(ramen, { taste: ['味噌', '塩'] }, monLunch))
+  assert.ok(!matches(ramen, { all: '浜松', time: '25:00' }, monLunch))
+
+  // 許可キーの空文字・空白・undefined は未指定扱い
+  assert.ok(matches(ramen, {}, monLunch))
+  assert.ok(matches(ramen, { all: '', type: '  ', taste: '', time: '', open_now: '' }, monLunch))
+  assert.ok(matches(ramen, { all: '   ', time: '', open_now: undefined, taste: '味噌' }, monLunch))
+  assert.ok(!matches(ramen, { all: '', taste: '塩' }, monLunch))
+
+  assert.deepEqual(parseSearchQuery({ all: ' 中央区 ', time: '', open_now: 'true' }), {
+    valid: true,
+    query: { all: '中央区', open_now: 'true' },
+  })
+  assert.deepEqual(parseSearchQuery({ all: '中央区', name: '浜松' }), {
+    valid: false,
+    query: {},
+  })
+})
+
+test('検索条件サマリー生成と条件の追加・切り替え・解除が整合する', () => {
+  const query = { all: '中央区 味噌', type: '濃厚太麺', taste: '味噌', time: '12:00', open_now: 'true' }
+  assert.deepEqual(buildSearchConditions(query), [
+    { key: 'all', value: '中央区 味噌', label: 'キーワード：中央区 味噌' },
+    { key: 'type', value: '濃厚太麺', label: '系統：濃厚太麺' },
+    { key: 'taste', value: '味噌', label: '味：味噌' },
+    { key: 'time', value: '12:00', label: '営業時間：12:00' },
+    { key: 'open_now', value: 'true', label: '現在営業中' },
+  ])
+
+  // 空値・配列・未許可キーの正規化
+  assert.deepEqual(normalizeSearchQuery({ all: '  ', taste: ['塩', '醤油'], open_now: 'false', extra: 'x' }), {
+    taste: '塩',
+  })
+
+  // 個別解除
+  assert.deepEqual(removeSearchCondition({ all: '中央区', taste: '味噌' }, 'taste'), { all: '中央区' })
+  assert.deepEqual(removeSearchCondition({ all: '中央区' }, 'all'), {})
+
+  // 系統・味のトグルと他条件維持
+  assert.deepEqual(toggleSearchFilter({ all: '中央区' }, 'taste', '味噌'), { all: '中央区', taste: '味噌' })
+  assert.deepEqual(toggleSearchFilter({ all: '中央区', taste: '味噌' }, 'taste', '味噌'), { all: '中央区' })
+  assert.deepEqual(toggleSearchFilter({ all: '中央区', taste: '味噌' }, 'taste', '塩'), { all: '中央区', taste: '塩' })
+
+  // 区トークンの切り替え・他キーワード維持・解除
+  const areas = ['中央区', '浜名区', '天竜区']
+  assert.deepEqual(toggleSearchKeywordToken({}, '中央区', areas), { all: '中央区' })
+  assert.deepEqual(toggleSearchKeywordToken({ all: '中央区', taste: '味噌' }, '浜名区', areas), {
+    all: '浜名区',
+    taste: '味噌',
+  })
+  assert.deepEqual(toggleSearchKeywordToken({ all: 'チャーシュー', taste: '味噌' }, '中央区', areas), {
+    all: '中央区 チャーシュー',
+    taste: '味噌',
+  })
+  assert.deepEqual(toggleSearchKeywordToken({ all: '中央区 チャーシュー' }, '中央区', areas), {
+    all: 'チャーシュー',
+  })
+  assert.ok(hasSearchKeywordToken('中央区 チャーシュー', '中央区'))
+  assert.ok(!hasSearchKeywordToken('中央区以外', '中央区'))
+
+  // キーワード設定・時刻と現在営業中の相互排他切替
+  assert.deepEqual(setSearchKeyword({ taste: '味噌' }, '  浜松駅  '), { all: '浜松駅', taste: '味噌' })
+  assert.deepEqual(setSearchKeyword({ all: '浜松駅', taste: '味噌' }, '   '), { taste: '味噌' })
+  assert.deepEqual(setSearchTime({ all: '中央区', open_now: 'true' }, '18:00'), { all: '中央区', time: '18:00' })
+  assert.deepEqual(toggleOpenNow({ all: '中央区', time: '18:00' }), { all: '中央区', open_now: 'true' })
+  assert.deepEqual(toggleOpenNow({ all: '中央区', open_now: 'true' }), { all: '中央区' })
+  assert.ok(areSearchQueriesEqual({ all: '中央区', taste: '味噌' }, { taste: '味噌', all: '中央区' }))
+  assert.ok(!areSearchQueriesEqual({ all: '中央区' }, { all: '浜名区' }))
+})
+
+test('buildGoogleMapsUrl は店名と住所から安全にエンコードした Google マップ URL を生成し、空値をフォールバックする', () => {
+  const full = buildGoogleMapsUrl({ name: '浜松麺屋 テスト軒', address: '浜松市中央区砂山町1-2-3' })
+  assert.ok(full)
+  assert.ok(full.startsWith('https://www.google.com/maps/search/?api=1&query='))
+  const parsedFull = new URL(full)
+  assert.equal(parsedFull.searchParams.get('api'), '1')
+  assert.equal(parsedFull.searchParams.get('query'), '浜松麺屋 テスト軒 浜松市中央区砂山町1-2-3')
+
+  // 記号を含む場合もクエリパラメータを破壊しない
+  const special = buildGoogleMapsUrl({ name: '麺屋 A&B', address: '浜松市中央区1-2 #3?x=1' })
+  assert.ok(special)
+  const parsedSpecial = new URL(special)
+  assert.equal(parsedSpecial.searchParams.get('api'), '1')
+  assert.equal(parsedSpecial.searchParams.get('query'), '麺屋 A&B 浜松市中央区1-2 #3?x=1')
+
+  // 住所空文字時は店名へフォールバック
+  const addressEmpty = buildGoogleMapsUrl({ name: '浜松麺屋', address: '   ' })
+  assert.ok(addressEmpty)
+  assert.equal(new URL(addressEmpty).searchParams.get('query'), '浜松麺屋')
+
+  // 店名空文字時は住所へフォールバック
+  const nameEmpty = buildGoogleMapsUrl({ name: '', address: '浜松市中央区砂山町1-2-3' })
+  assert.ok(nameEmpty)
+  assert.equal(new URL(nameEmpty).searchParams.get('query'), '浜松市中央区砂山町1-2-3')
+
+  // どちらも空なら null
+  assert.equal(buildGoogleMapsUrl({ name: '  ', address: '' }), null)
 })

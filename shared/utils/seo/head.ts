@@ -1,3 +1,4 @@
+import { normalizeSearchQuery } from '../searchQuery.ts'
 import {
   buildCanonicalUrl,
   DEFAULT_OG_IMAGE_PATH,
@@ -53,36 +54,16 @@ export type PageHeadConfig = {
   script?: PageHeadScriptTag[]
 }
 
-function firstQueryValue(value: unknown): string {
-  if (typeof value === 'string') return value.trim()
-  if (Array.isArray(value)) {
-    const first = value.find((item): item is string => typeof item === 'string')
-    return first ? first.trim() : ''
-  }
-  return ''
-}
-
 export function buildSearchSeo(query: Record<string, unknown> = {}): SearchSeoResult {
-  const all = firstQueryValue(query.all)
-  const openNow = firstQueryValue(query.open_now)
-  const time = firstQueryValue(query.time)
-  const type = firstQueryValue(query.type)
-  const taste = firstQueryValue(query.taste)
+  const normalized = normalizeSearchQuery(query)
+  const parts: string[] = []
+  if (normalized.all) parts.push(`「${truncateText(normalized.all, 30)}」`)
+  if (normalized.type) parts.push(`系統：${truncateText(normalized.type, 30)}`)
+  if (normalized.taste) parts.push(`味：${truncateText(normalized.taste, 20)}`)
+  if (normalized.time) parts.push(`営業時間：${truncateText(normalized.time, 20)}`)
+  if (normalized.open_now === 'true') parts.push('現在営業中')
 
-  let condition: string
-  if (all) {
-    condition = `「${truncateText(all, 30)}」`
-  } else if (openNow === 'true') {
-    condition = '現在営業中'
-  } else if (time) {
-    condition = `営業時間：${truncateText(time, 20)}`
-  } else {
-    const parts: string[] = []
-    if (type) parts.push(`系統：${truncateText(type, 30)}`)
-    if (taste) parts.push(`味：${truncateText(taste, 20)}`)
-    condition = parts.join('・')
-  }
-
+  const condition = parts.join('・')
   if (condition) {
     return {
       title: `${condition}の検索結果 | ラーメンイキタイ`,
