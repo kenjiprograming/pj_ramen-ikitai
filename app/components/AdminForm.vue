@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import type { AdminRecord, Section } from '~/utils/admin'
+import {
+  ARTICLE_ALLOWED_TAG_GUIDES,
+  isAllowedArticleHref,
+  sanitizeArticleHtml,
+} from '~~/shared/utils/articleSanitize'
 
 const props = defineProps<{ section: Section, record?: AdminRecord }>()
 const sectionSlug = useRoute().params.section
@@ -11,6 +16,7 @@ const clearImage = ref(false)
 const busy = ref(false)
 const error = ref('')
 const notice = useState('admin-image-notice', () => '')
+const articleTab = ref<'edit' | 'preview'>('edit')
 
 function initialForm() {
   if (table === 'articles') {
@@ -42,6 +48,21 @@ function initialForm() {
 }
 
 const form = reactive(initialForm())
+
+const previewHtml = computed(() =>
+  form.table === 'articles' ? sanitizeArticleHtml(form.content) : '',
+)
+
+function onPreviewClick(event: MouseEvent) {
+  const target = event.target as HTMLElement | null
+  const anchor = target?.closest('a')
+  if (!anchor) return
+  event.preventDefault()
+  const href = anchor.getAttribute('href')
+  if (href && isAllowedArticleHref(href)) {
+    window.open(href, '_blank', 'noopener,noreferrer')
+  }
+}
 
 function fields(): Record<string, unknown> {
   if (form.table === 'articles') {
@@ -120,12 +141,93 @@ async function save() {
 </script>
 
 <template>
-  <form class="mx-auto max-w-xl rounded bg-white p-6" @submit.prevent="save">
+  <form
+    :class="['mx-auto rounded bg-white p-6', form.table === 'articles' ? 'max-w-3xl' : 'max-w-xl']"
+    @submit.prevent="save"
+  >
     <h1 class="mb-5 text-xl font-bold">{{ title }}の{{ record ? '編集' : '登録' }}</h1>
     <fieldset :disabled="busy" class="grid gap-4">
       <template v-if="form.table === 'articles'">
         <label>タイトル<input v-model="form.title" class="w-full" required maxlength="255"></label>
-        <label>本文<textarea v-model="form.content" class="w-full" rows="15" required /></label>
+        <div class="grid gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="article-content-input">本文</label>
+            <div class="inline-flex rounded border border-gray-300 bg-gray-50 p-0.5 text-sm" role="tablist" aria-label="本文表示切替">
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="articleTab === 'edit'"
+                :class="articleTab === 'edit'
+                  ? 'rounded bg-white px-3 py-1 font-semibold text-gray-900 shadow-xs'
+                  : 'px-3 py-1 text-gray-600 hover:text-gray-900'"
+                @click="articleTab = 'edit'"
+              >
+                編集
+              </button>
+              <button
+                type="button"
+                role="tab"
+                :aria-selected="articleTab === 'preview'"
+                :class="articleTab === 'preview'
+                  ? 'rounded bg-white px-3 py-1 font-semibold text-gray-900 shadow-xs'
+                  : 'px-3 py-1 text-gray-600 hover:text-gray-900'"
+                @click="articleTab = 'preview'"
+              >
+                プレビュー
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            v-if="articleTab === 'edit'"
+            id="article-content-input"
+            v-model="form.content"
+            class="w-full font-mono text-sm"
+            rows="15"
+            required
+          />
+
+          <div
+            v-else
+            class="min-h-72 rounded border border-gray-300 bg-gray-50 p-4"
+            @click="onPreviewClick"
+          >
+            <p class="mb-3 text-xs text-gray-500">
+              公開画面と同じサニタイズ基準で表示しています（リンクは別タブで開きます）。
+            </p>
+            <div class="rounded bg-white p-5">
+              <h2 v-if="form.title.trim()" class="mb-4 border-b border-gray-200 pb-3 text-2xl font-bold">
+                {{ form.title.trim() }}
+              </h2>
+              <p v-if="!form.content.trim()" class="text-sm text-gray-500">
+                本文を入力すると、ここにプレビューが表示されます。
+              </p>
+              <p v-else-if="!previewHtml.trim()" class="text-sm text-gray-500">
+                許可されたタグ・テキストが含まれていないため、プレビュー表示内容はありません。
+              </p>
+              <!-- previewHtml is sanitized via sanitizeArticleHtml() using the shared allowlist matching server cleanArticle() -->
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <div v-else class="article-preview" v-html="previewHtml" />
+            </div>
+          </div>
+
+          <div class="rounded border border-amber-200 bg-amber-50 p-3 text-xs text-gray-700">
+            <p class="font-semibold text-amber-900">本文で利用できる HTML タグ</p>
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
+              <span
+                v-for="guide in ARTICLE_ALLOWED_TAG_GUIDES"
+                :key="guide.tag"
+                class="rounded bg-white px-1.5 py-0.5 text-gray-800 ring-1 ring-amber-200"
+                :title="guide.description"
+              >
+                <code>&lt;{{ guide.tag }}&gt;</code> {{ guide.label }}
+              </span>
+            </div>
+            <p class="mt-1.5 text-gray-600">
+              リンクは <code>&lt;a href="https://..."&gt;</code> の <code>href</code> 属性（<code>http://</code>・<code>https://</code>・相対パス）のみ有効です。上記以外のタグや属性（<code>style</code>・<code>onclick</code>・<code>target</code> 等）は公開時に自動で除去されます。
+            </p>
+          </div>
+        </div>
         <label><input v-model="form.published" type="checkbox"> 公開する</label>
       </template>
       <template v-else>
@@ -175,3 +277,53 @@ async function save() {
     </fieldset>
   </form>
 </template>
+
+<style scoped>
+.article-preview {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  line-height: 2;
+}
+
+.article-preview :deep(h2) {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.article-preview :deep(h3) {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.article-preview :deep(p) {
+  margin-top: 0.75rem;
+}
+
+.article-preview :deep(p:first-child),
+.article-preview :deep(h2:first-child),
+.article-preview :deep(h3:first-child) {
+  margin-top: 0;
+}
+
+.article-preview :deep(a) {
+  text-decoration: underline;
+}
+
+.article-preview :deep(ul) {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.article-preview :deep(ol) {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.article-preview :deep(blockquote) {
+  border-left: 4px solid #d1d5db;
+  padding-left: 1rem;
+  color: #4b5563;
+}
+</style>
