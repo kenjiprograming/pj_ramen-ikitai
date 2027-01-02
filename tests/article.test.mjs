@@ -6,6 +6,7 @@ test('記事本文は許可されたタグとリンクだけを残す', () => {
   const input = '<p onclick="x()">麺 &amp; 塩<script>hidden()</script><a href="javascript:x()">店</a></p>'
   assert.equal(cleanArticle(input), '<p>麺 &amp; 塩<a>店</a></p>')
   assert.equal(cleanArticle('<a href="https://example.com/">店舗</a>'), '<a href="https://example.com/">店舗</a>')
+  assert.equal(cleanArticle('<a href="https://example.com/" target="_blank">店舗</a>'), '<a href="https://example.com/">店舗</a>')
   assert.equal(cleanArticle('<a href="//example.com/">店舗</a>'), '<a>店舗</a>')
 })
 
