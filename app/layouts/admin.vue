@@ -1,9 +1,9 @@
 <script setup lang="ts">
 useNoIndexSeo('管理画面 | ラーメンイキタイ')
-const { $supabase } = useNuxtApp()
 
 async function logout() {
-  if ($supabase) await $supabase.auth.signOut({ scope: 'local' })
+  const supabase = await getSupabaseClient()
+  if (supabase) await supabase.auth.signOut({ scope: 'local' })
   await navigateTo('/login')
 }
 </script>

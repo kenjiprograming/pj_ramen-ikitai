@@ -1,4 +1,3 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Article, Ramen, Shop } from '~~/shared/types/records'
 
 export const sections = {
@@ -30,15 +29,10 @@ export function useSection() {
   return sections[section as keyof typeof sections]
 }
 
-export function requireSupabase(): SupabaseClient {
-  const { $supabase } = useNuxtApp()
-  if (!$supabase) throw createError({ statusCode: 503, fatal: true })
-  return $supabase
-}
-
 export async function getAdminRecord(table: Section['table']): Promise<AdminRecord> {
   const id = requireRecordId(useRoute().params.id)
-  const { data, error } = await requireSupabase().from(table).select('*').eq('id', id).maybeSingle()
+  const supabase = await requireSupabase()
+  const { data, error } = await supabase.from(table).select('*').eq('id', id).maybeSingle()
   if (error) throw createError({ statusCode: 503, fatal: true })
   if (!data) throw createError({ statusCode: 404, fatal: true })
   return { table, data }
