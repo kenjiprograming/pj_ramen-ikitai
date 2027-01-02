@@ -1,6 +1,17 @@
 <script setup lang="ts">
-useHead({ title: '検索 | ラーメンイキタイ' })
+import { buildSearchSeo } from '~~/shared/utils/seo'
+
 const route = useRoute()
+usePageSeo(() => {
+  const seo = buildSearchSeo(route.query)
+  return {
+    title: seo.title,
+    description: seo.description,
+    path: seo.canonicalPath,
+    type: 'website',
+    robots: seo.robots,
+  }
+})
 const { data: ramens, error, status } = await useFetch('/api/ramens', { query: computed(() => route.query) })
 </script>
 

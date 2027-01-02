@@ -1,5 +1,10 @@
 <script setup lang="ts">
-useHead({ title: 'ラーメンコラム | ラーメンイキタイ' })
+usePageSeo({
+  title: 'ラーメンコラム | ラーメンイキタイ',
+  description: '浜松市のラーメン店やおすすめ情報、ラーメンの楽しみ方などを紹介する「ラーメンイキタイ」のコラム一覧です。',
+  path: '/article/ramen-list.html',
+  type: 'website',
+})
 const { data, error } = await useFetch('/api/articles')
 if (error.value) throw createError({ ...error.value, fatal: true })
 </script>

@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { POLICY_LAST_UPDATED, POLICY_LAST_UPDATED_ISO } from '~~/shared/utils/policy'
 
-useHead({
+usePageSeo({
   title: 'このサイトについて | ラーメンイキタイ',
-  meta: [
-    {
-      name: 'description',
-      content: '浜松市のラーメン店検索サイト「ラーメンイキタイ」のサイトポリシー（著作権、禁止事項、推奨環境、免責事項、リンク方針等）です。',
-    },
-  ],
+  description: '浜松市のラーメン店検索サイト「ラーメンイキタイ」のサイトポリシー（著作権、禁止事項、推奨環境、免責事項、リンク方針等）です。',
+  path: '/site-policy',
+  type: 'website',
 })
 </script>
 
