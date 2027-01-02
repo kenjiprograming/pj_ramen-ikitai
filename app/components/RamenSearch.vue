@@ -24,9 +24,11 @@ function search(query: Record<string, string>) {
   <details v-for="filter in filters" :key="filter.key" :open="props.expanded" class="mb-4">
     <summary class="cursor-pointer border-b border-orange-300 py-3 text-lg font-bold">{{ filter.title }}</summary>
     <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-      <NuxtLink v-for="value in filter.values" :key="value"
+      <NuxtLink
+        v-for="value in filter.values" :key="value"
         :to="{ path: '/ramen/search', query: { [filter.key]: value } }"
-        class="rounded border border-orange-300 bg-white py-4 text-center font-semibold hover:bg-orange-200">
+        class="rounded border border-orange-300 bg-white py-4 text-center font-semibold hover:bg-orange-200"
+      >
         {{ value }}
       </NuxtLink>
     </div>

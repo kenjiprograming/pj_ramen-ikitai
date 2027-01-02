@@ -3,7 +3,7 @@ import type { AdminRecord, Section } from '~/utils/admin'
 
 const props = defineProps<{ section: Section, record?: AdminRecord }>()
 const supabase = requireSupabase()
-const section = useRoute().params.section
+const sectionSlug = useRoute().params.section
 const { table, title, image: imageSettings, duplicateMessage } = props.section
 const record = props.record
 const oldImage = record && record.table !== 'articles' ? record.data.image : null
@@ -109,7 +109,7 @@ async function save() {
     if (oldImage && oldImage !== image && !await removeImage(supabase, oldImage)) {
       notice.value = `保存しましたが、旧画像を削除できませんでした。Storage を確認してください。 ${oldImage}`
     }
-    await navigateTo(`/admin/${section}`)
+    await navigateTo(`/admin/${sectionSlug}`)
   } catch (failure) {
     error.value = failure instanceof Error ? failure.message : '保存できませんでした。'
   } finally {
@@ -163,8 +163,10 @@ async function save() {
         <img v-if="oldImage" :src="imageUrl(oldImage)" alt="登録済み画像" class="max-w-48">
         <label v-if="oldImage && !file"><input v-model="clearImage" type="checkbox"> 登録済み画像を削除</label>
         <label>画像（JPEG・PNG・WebP、5MB以内）
-          <input class="w-full" type="file" accept="image/jpeg,image/png,image/webp"
-            @change="onFileChange">
+          <input
+            class="w-full" type="file" accept="image/jpeg,image/png,image/webp"
+            @change="onFileChange"
+          >
         </label>
       </template>
       <p v-if="error" class="text-red-700" role="alert">{{ error }}</p>

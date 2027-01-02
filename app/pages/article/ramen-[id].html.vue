@@ -11,6 +11,8 @@ useHead({ title: `${article.value?.title} | ラーメンコラム` })
   <article v-if="article" class="rounded bg-white p-6">
     <h1 class="text-2xl font-bold">{{ article.title }}</h1>
     <p class="my-6 text-gray-600">更新日 {{ japanDate(new Date(article.updated_at)) }}</p>
+    <!-- article.content is sanitized on the server via cleanArticle() -->
+    <!-- eslint-disable-next-line vue/no-v-html -->
     <div class="article-body" v-html="article.content" />
     <NuxtLink class="action mt-8" to="/article/ramen-list.html">一覧へ戻る</NuxtLink>
   </article>
