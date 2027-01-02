@@ -68,6 +68,7 @@ where id = '<ユーザーの UUID>';
 ## 検証
 
 ```sh
+npm run lint
 npm test
 npm run typecheck
 npm run build

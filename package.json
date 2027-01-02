@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
+    "lint": "nuxt prepare && eslint --max-warnings 0 .",
+    "lint:fix": "nuxt prepare && eslint --fix .",
     "typecheck": "nuxt typecheck",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "supabase:start": "node scripts/start-supabase.mjs",
@@ -22,8 +24,10 @@
     "vue-router": "^5.7.7"
   },
   "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
     "@tailwindcss/vite": "^4.2.0",
     "@types/sanitize-html": "^2.16.0",
+    "eslint": "^10.17.0",
     "supabase": "^2.75.0",
     "tailwindcss": "^4.2.0",
     "typescript": "~5.9.3",

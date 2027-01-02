@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  modules: ['@nuxt/eslint'],
   compatibilityDate: '2026-01-01',
   devtools: { enabled: false },
   css: ['~/assets/main.css'],
